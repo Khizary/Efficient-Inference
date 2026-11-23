@@ -1,0 +1,29 @@
+{
+  "model": "on_s6305",
+  "math": {
+    "n": 120,
+    "acc": 0.25,
+    "truncated": 0.2916666666666667,
+    "unextractable": 0.008333333333333333,
+    "format_compliant": null,
+    "mean_tokens": 345.0083333333333
+  },
+  "familiar": {
+    "n": 60,
+    "acc": 0.9833333333333333,
+    "truncated": 0.25,
+    "unextractable": 0.0,
+    "format_compliant": 0.38333333333333336,
+    "mean_tokens": 15.05
+  },
+  "shifted": {
+    "n": 60,
+    "acc": 0.9333333333333333,
+    "truncated": 0.03333333333333333,
+    "unextractable": 0.0,
+    "format_compliant": 0.8,
+    "mean_tokens": 5.8
+  },
+  "time_s": 114.60529160499573,
+  "settings": "temperature 1, top-p 1, caps 512 (math) / 32 (short), 2 repetitions; math: last \\boxed{} or last number vs gold; short: whole-word answer match (accuracy) and exact normalised match (format compliance)"
+}

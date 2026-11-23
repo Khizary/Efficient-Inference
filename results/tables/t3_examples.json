@@ -1,0 +1,137 @@
+[
+  {
+    "draft": "original",
+    "prompt_id": "GSM8K-0000",
+    "spec": "To find out how much Janet makes each day at the farmers' market, we need to follow these steps:\n\n1. Calculate the total number of eggs laid by the ducks in a day.\n2. Subtract the eggs she eats for breakfast.\n3. Subtract the eggs she uses to bake muffins for her friends.\n4",
+    "target_only": "To determine how much Janet makes every day at the farmers' market, we need to follow these steps:\n\n1. Calculate the total number of eggs laid per day.\n2. Determine the number of eggs she eats for breakfast.\n3. Determine the number of eggs she bakes for her friends.\n4. Calculate the number",
+    "accepted": 47,
+    "examined": 56,
+    "speedup": 0.8630559182230579
+  },
+  {
+    "draft": "original",
+    "prompt_id": "SHORT-familiar-0000",
+    "spec": "May<|im_end|>",
+    "target_only": "May<|im_end|>",
+    "accepted": 4,
+    "examined": 4,
+    "speedup": 0.3393316654599599
+  },
+  {
+    "draft": "original",
+    "prompt_id": "SHORT-shifted-0000",
+    "spec": "October<|im_end|>",
+    "target_only": "October<|im_end|>",
+    "accepted": 4,
+    "examined": 4,
+    "speedup": 0.3401841571310849
+  },
+  {
+    "draft": "off_s6304",
+    "prompt_id": "GSM8K-0000",
+    "spec": "To determine how much Janet makes every day at the farmers' market from selling duck eggs, let's start by calculating the total number of eggs laid each day.\n\nJanet\u2019s ducks lay 16 eggs per day.\n\nNext, we calculate the number of eggs eaten for breakfast each day:\nJanet eats 3 eggs",
+    "target_only": "To determine how much Janet makes every day at the farmers' market, we need to follow these steps:\n\n1. Calculate the total number of eggs laid per day.\n2. Determine the number of eggs she eats for breakfast.\n3. Determine the number of eggs she bakes for her friends.\n4. Calculate the number",
+    "accepted": 47,
+    "examined": 54,
+    "speedup": 0.8616817083068604
+  },
+  {
+    "draft": "off_s6304",
+    "prompt_id": "SHORT-familiar-0000",
+    "spec": "May<|im_end|>",
+    "target_only": "May<|im_end|>",
+    "accepted": 4,
+    "examined": 4,
+    "speedup": 0.3361517564217463
+  },
+  {
+    "draft": "off_s6304",
+    "prompt_id": "SHORT-shifted-0000",
+    "spec": "October<|im_end|>",
+    "target_only": "October<|im_end|>",
+    "accepted": 4,
+    "examined": 4,
+    "speedup": 0.32532015517448315
+  },
+  {
+    "draft": "off_s6305",
+    "prompt_id": "GSM8K-0000",
+    "spec": "To determine how much Janet makes every day at the farmers' market, we need to follow these steps:\n\n1. Calculate the total number of eggs laid per day.\n2. Subtract the number of eggs eaten for breakfast.\n3. Subtract the number of eggs used for muffins.\n4. Calculate the number of eggs left",
+    "target_only": "To determine how much Janet makes every day at the farmers' market, we need to follow these steps:\n\n1. Calculate the total number of eggs laid per day.\n2. Determine the number of eggs she eats for breakfast.\n3. Determine the number of eggs she bakes for her friends.\n4. Calculate the number",
+    "accepted": 49,
+    "examined": 53,
+    "speedup": 0.9701395299835227
+  },
+  {
+    "draft": "off_s6305",
+    "prompt_id": "SHORT-familiar-0000",
+    "spec": "May<|im_end|>",
+    "target_only": "May<|im_end|>",
+    "accepted": 4,
+    "examined": 4,
+    "speedup": 0.3400408595003655
+  },
+  {
+    "draft": "off_s6305",
+    "prompt_id": "SHORT-shifted-0000",
+    "spec": "October<|im_end|>",
+    "target_only": "October<|im_end|>",
+    "accepted": 4,
+    "examined": 4,
+    "speedup": 0.33540311336146483
+  },
+  {
+    "draft": "on_s6304",
+    "prompt_id": "GSM8K-0000",
+    "spec": "To determine how much Janet makes every day from selling her duck eggs at the farmers' market, let's start by calculating the rate at which she sells the eggs.\n\nHer ducks lay 16 eggs per day. She eats 3 eggs for breakfast each morning, leaving:\n\\[ 16 - 3 = ",
+    "target_only": "To determine how much Janet makes every day at the farmers' market, we need to follow these steps:\n\n1. Calculate the total number of eggs laid per day.\n2. Determine the number of eggs she eats for breakfast.\n3. Determine the number of eggs she bakes for her friends.\n4. Calculate the number",
+    "accepted": 47,
+    "examined": 55,
+    "speedup": 0.8680314748014647
+  },
+  {
+    "draft": "on_s6304",
+    "prompt_id": "SHORT-familiar-0000",
+    "spec": "May<|im_end|>",
+    "target_only": "May<|im_end|>",
+    "accepted": 4,
+    "examined": 4,
+    "speedup": 0.3311987921820499
+  },
+  {
+    "draft": "on_s6304",
+    "prompt_id": "SHORT-shifted-0000",
+    "spec": "October<|im_end|>",
+    "target_only": "October<|im_end|>",
+    "accepted": 4,
+    "examined": 4,
+    "speedup": 0.3373309480994647
+  },
+  {
+    "draft": "on_s6305",
+    "prompt_id": "GSM8K-0000",
+    "spec": "To determine how much Janet makes every day at the farmers' market, we need to follow these steps:\n\n1. **Calculate the total number of eggs laid per day:**\n   Janet's ducks lay 16 eggs per day.\n\n2. **Determine the number of eggs eaten for breakfast:**\n   Janet eats",
+    "target_only": "To determine how much Janet makes every day at the farmers' market, we need to follow these steps:\n\n1. Calculate the total number of eggs laid per day.\n2. Determine the number of eggs she eats for breakfast.\n3. Determine the number of eggs she bakes for her friends.\n4. Calculate the number",
+    "accepted": 49,
+    "examined": 51,
+    "speedup": 1.0116732113614544
+  },
+  {
+    "draft": "on_s6305",
+    "prompt_id": "SHORT-familiar-0000",
+    "spec": "May<|im_end|>",
+    "target_only": "May<|im_end|>",
+    "accepted": 4,
+    "examined": 4,
+    "speedup": 0.3427095452511012
+  },
+  {
+    "draft": "on_s6305",
+    "prompt_id": "SHORT-shifted-0000",
+    "spec": "October<|im_end|>",
+    "target_only": "October<|im_end|>",
+    "accepted": 4,
+    "examined": 4,
+    "speedup": 0.33539847124589994
+  }
+]

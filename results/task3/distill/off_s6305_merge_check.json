@@ -1,0 +1,12 @@
+{
+  "run": "off_s6305",
+  "merged_modules": 96,
+  "load_s": 6.761869668960571,
+  "merge_s": 0.04286694526672363,
+  "save_s": 1.3462419509887695,
+  "n_prompts": 8,
+  "n_tokens": 677,
+  "max_abs_logit_diff": 0.3125,
+  "mean_kl_unmerged_to_merged": 5.8195585779685644e-05,
+  "top1_agreement": 0.9962587282061577
+}
