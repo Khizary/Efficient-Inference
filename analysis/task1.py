@@ -3,6 +3,8 @@ import glob
 import math
 import os
 
+import matplotlib
+import matplotlib.ticker
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -127,6 +129,8 @@ def tradeoff(C):
         ax[2].plot([C[c]["storage"]["packed_total_bytes"] / 1e9 for c in cs], [C[c]["c4"]["ppl"] for c in cs], label=name, **style(i))
     ax[2].axhline(C["fp16"]["c4"]["ppl"], color="#8a8984", lw=0.8, ls=":")
     ax[2].set_yscale("log")
+    ax[2].yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}"))
+    ax[2].yaxis.set_minor_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}" if str(int(v))[0] in "1235" else ""))
     ax[2].set_xlabel("packed model bytes incl. metadata (GB)")
     ax[2].set_ylabel("C4 perplexity (log)")
     ax[2].legend()

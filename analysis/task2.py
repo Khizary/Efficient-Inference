@@ -51,7 +51,7 @@ def part_a():
             st = style(i)
             st["linestyle"] = ls
             L = [r["L"] for r in rr]
-            ax[0].plot(L, [r["fwd"]["ms_median"] for r in rr], label=f"{im} {dt[-2:]}" if dt == "float16" else None, **st)
+            ax[0].plot(L, [r["fwd"]["ms_median"] for r in rr], label=im if dt == "float16" else None, **st)
             ax[1].plot(L, [r["fwd_bwd"]["ms_median"] for r in rr], **st)
             ax[2].plot(L, [r["fwd_bwd"]["peak_alloc_mb"] for r in rr], **st)
     for a, t in zip(ax, ["forward latency (ms)", "forward+backward (ms)", "peak allocated, fwd+bwd (MB)"]):
@@ -59,9 +59,10 @@ def part_a():
         a.set_yscale("log")
         a.set_xlabel("sequence length L")
         a.set_ylabel(t)
-    ax[0].legend(fontsize=6)
+    h, lb = ax[0].get_legend_handles_labels()
+    fig.legend(h, lb + [], loc="upper center", ncol=5, fontsize=6, bbox_to_anchor=(0.5, 1.0), frameon=False)
     ax[1].text(0.02, 0.95, "solid FP16, dotted FP32", transform=ax[1].transAxes, fontsize=6, va="top")
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0, 1, 0.9))
     save(fig, "t2a_latency_memory")
 
 
@@ -101,7 +102,7 @@ def part_b():
         rs = by[n]
         k = rs[0]["train_K"]
         row = {"model": n, "kind": rs[0]["kind"], "train": f"K{k} {rs[0]['train_regime']}", "seeds": len(rs), "params": rs[0]["params"],
-               "s_per_update": np.mean([r["s_per_update"] for r in rs]) * 1000, "peak_mb": 1024 * np.mean([r["peak_alloc_gb"] for r in rs])}
+               "ms_per_update": np.mean([r["s_per_update"] for r in rs]) * 1000, "peak_mb": 1024 * np.mean([r["peak_alloc_gb"] for r in rs])}
         for reg in ("near", "far", "mixed"):
             v = [r["test"][f"{reg}_K{k}"]["acc"] for r in rs]
             row[reg] = f"{100 * np.mean(v):.1f} $\\pm$ {100 * np.std(v):.1f}"
@@ -111,9 +112,9 @@ def part_b():
                 v = [r["controls"][ck][f"mixed_K{k}"]["acc"] for r in rs]
                 row[ck] = f"{100 * np.mean(v):.1f}"
         rows.append(row)
-    write_table(rows, ["model", "train", "seeds", "near", "far", "mixed", "test_time_window", "test_time_topk", "s_per_update", "peak_mb", "params"], "t2b_accuracy",
-                {"s_per_update": lambda v: f"{v:.1f}", "peak_mb": lambda v: f"{v:.0f}"},
-                {"s_per_update": "ms/update", "peak_mb": "peak MB", "test_time_window": "dense+W64 mask (test)", "test_time_topk": "dense+top-64 (test)"})
+    write_table(rows, ["model", "train", "seeds", "near", "far", "mixed", "test_time_window", "test_time_topk", "ms_per_update", "peak_mb", "params"], "t2b_accuracy",
+                {"ms_per_update": lambda v: f"{v:.1f}", "peak_mb": lambda v: f"{v:.0f}"},
+                {"ms_per_update": "ms/update", "peak_mb": "peak MB", "test_time_window": "dense+W64 mask (test)", "test_time_topk": "dense+top-64 (test)"})
     # distance-by-load heatmaps: mixed-regime test sets, per distance bin x K, every model
     bins = ["[0,32)", "[32,64)", "[64,128)", "[128,256)"]
     sel = names
@@ -132,7 +133,7 @@ def part_b():
         a.set_yticks(range(3))
         a.set_yticklabels(["K4", "K8", "K16"])
         a.set_xticks(range(4))
-        a.set_xticklabels(["<32", "32-63", "64-127", "128+"], fontsize=5)
+        a.set_xticklabels(["<32", "32-63", "64-127", "128+"], fontsize=5, rotation=90)
         a.grid(False)
     for a in axs[len(sel):]:
         a.axis("off")
