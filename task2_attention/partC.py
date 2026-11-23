@@ -136,6 +136,7 @@ def c1_checks(model, tok, cases):
     return out
 
 
+@torch.no_grad()
 def run(smoke):
     torch.manual_seed(6304)
     tok = load_tokenizer("target")
