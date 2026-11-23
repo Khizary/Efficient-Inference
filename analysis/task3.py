@@ -267,15 +267,15 @@ def bench(idx):
         for g in (2, 4):
             sel = [r for r in rs if r["suite"] == "fixed64_ignore_eos" and r["gamma"] == g]
             if sel:
-                fx.append({"draft": DLAB[d], "gamma": g, "n": len(sel), "speedup": float(np.mean([r["speedup"] for r in sel])),
+                fx.append({"draft": DLAB[d], "gamma": g, "suite": "fixed64 (no EOS)", "len_bin": "all", "n": len(sel), "speedup": float(np.mean([r["speedup"] for r in sel])),
                            "acc_examined": sum(r["spec"]["accepted"] for r in sel) / max(1, sum(r["spec"]["examined"] for r in sel)),
                            "tps_spec": float(np.mean([r["tps_spec"] for r in sel])), "tps_target": float(np.mean([r["tps_target"] for r in sel]))})
             for lo, hi in [(1, 8), (9, 32), (33, 63), (64, 64)]:
                 ss = [r for r in rs if r["suite"] == "primary_eos64" and r["gamma"] == g and lo <= r["spec"]["n"] <= hi]
                 if ss:
-                    fx.append({"draft": DLAB[d], "gamma": g, "n": len(ss), "len_bin": f"{lo}-{hi}", "speedup": float(np.mean([r["speedup"] for r in ss])),
+                    fx.append({"draft": DLAB[d], "gamma": g, "suite": "primary (EOS)", "n": len(ss), "len_bin": f"{lo}-{hi}", "speedup": float(np.mean([r["speedup"] for r in ss])),
                                "acc_examined": sum(r["spec"]["accepted"] for r in ss) / max(1, sum(r["spec"]["examined"] for r in ss))})
-    write_table(fx, ["draft", "gamma", "len_bin", "n", "acc_examined", "speedup", "tps_spec", "tps_target"], "t3_fixed64_lengths",
+    write_table(fx, ["draft", "gamma", "suite", "len_bin", "n", "acc_examined", "speedup", "tps_spec", "tps_target"], "t3_fixed64_lengths",
                 {k: f3 for k in ("acc_examined", "speedup")} | {"tps_spec": lambda v: f"{v:.1f}", "tps_target": lambda v: f"{v:.1f}"})
     # predicted vs measured figure + per-round decomposition
     fig, ax = plt.subplots(1, 2, figsize=(6.4, 2.3))
@@ -286,8 +286,11 @@ def bench(idx):
                       label=r["draft"] if r["draft"] not in seen else None, edgecolor="white", linewidth=0.6)
         seen.add(r["draft"])
     ax[0].legend(fontsize=5.5, loc="upper left")
-    lim = [0, max(1.2, max(max(r["S_hat"], r["speedup"]) for r in rows) * 1.05)]
+    vals = [x for r in rows for x in (r["S_hat"], r["speedup"])]
+    lim = [np.floor(min(vals) * 20) / 20 - 0.05, max(1.05, np.ceil(max(vals) * 20) / 20 + 0.05)]
     ax[0].plot(lim, lim, color="#8a8984", lw=0.8, ls=":")
+    ax[0].set_xlim(lim)
+    ax[0].set_ylim(lim)
     ax[0].axhline(1, color="#8a8984", lw=0.6)
     ax[0].set_xlabel("model-projected speedup $\\hat S_\\gamma$")
     ax[0].set_ylabel("measured speedup (paired mean)")
@@ -311,7 +314,11 @@ def bench(idx):
         for j, sub in enumerate(("math", "familiar", "shifted")):
             ps = [p for p in pred if p["sub"] == sub and p["bank_exp_accept"] is not None]
             ax.scatter([p["bank_exp_accept"] for p in ps], [p["emp_accept"] for p in ps], color=style(j)["color"], marker=style(j)["marker"], s=14, label=sub)
-        ax.plot([0, 1], [0, 1], color="#8a8984", lw=0.8, ls=":")
+        vals = [x for p in pred if p["bank_exp_accept"] is not None for x in (p["bank_exp_accept"], p["emp_accept"])]
+        lim = [np.floor(min(vals) * 20) / 20 - 0.025, min(1.0, np.ceil(max(vals) * 20) / 20 + 0.025)]
+        ax.plot(lim, lim, color="#8a8984", lw=0.8, ls=":")
+        ax.set_xlim(lim)
+        ax.set_ylim(lim)
         ax.set_xlabel("expected 1-TV on teacher bank")
         ax.set_ylabel("empirical accepted / examined")
         ax.legend()
@@ -330,15 +337,15 @@ def bench(idx):
             save_vs_target = np.mean([r["target"]["total_s"] - r["spec"]["total_s"] for r in sel])
             save_vs_orig = (np.mean([r["spec"]["total_s"] for r in base]) - np.mean([r["spec"]["total_s"] for r in sel])) if base else None
             dep.append({"draft": DLAB[d], "gamma": g, "train_cost_s": cost, "saving_vs_target_s": save_vs_target,
-                        "requests_to_break_even_vs_target": cost / save_vs_target if save_vs_target > 0 else None,
+                        "requests_to_break_even_vs_target": cost / save_vs_target if save_vs_target > 0 else "never",
                         "saving_vs_original_draft_s": save_vs_orig,
-                        "requests_to_break_even_vs_original": (cost / save_vs_orig) if save_vs_orig and save_vs_orig > 0 else None})
+                        "requests_to_break_even_vs_original": (cost / save_vs_orig) if save_vs_orig and save_vs_orig > 0 else "never"})
     if dep:
         write_table(dep, ["draft", "gamma", "train_cost_s", "saving_vs_target_s", "requests_to_break_even_vs_target", "saving_vs_original_draft_s",
                           "requests_to_break_even_vs_original"], "t3_deployment",
                     {"train_cost_s": lambda v: f"{v:.0f}", "saving_vs_target_s": lambda v: f"{v:+.3f}", "saving_vs_original_draft_s": lambda v: f"{v:+.3f}",
-                     "requests_to_break_even_vs_target": lambda v: "never" if v is None else f"{v:.0f}",
-                     "requests_to_break_even_vs_original": lambda v: "never" if v is None else f"{v:.0f}"})
+                     "requests_to_break_even_vs_target": lambda v: v if isinstance(v, str) else f"{v:.0f}",
+                     "requests_to_break_even_vs_original": lambda v: v if isinstance(v, str) else f"{v:.0f}"})
     # matched-prompt continuations (rep 0, every 10th prompt, gamma 4)
     ex = []
     for d, rs in runs.items():

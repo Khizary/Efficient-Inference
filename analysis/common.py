@@ -4,6 +4,7 @@ Categorical slots follow the validated reference palette order (same as our PA3 
 colour in every figure, and lines also differ by style/marker so identity never relies on colour alone.
 """
 import gzip
+import csv
 import json
 import os
 
@@ -63,10 +64,11 @@ def save(fig, name):
 def write_table(rows, cols, name, fmt=None, header=None):
     """csv (full precision) + a booktabs LaTeX body for the report"""
     fmt = fmt or {}
-    with open(f"{TAB}/{name}.csv", "w") as f:
-        f.write(",".join(cols) + "\n")
+    with open(f"{TAB}/{name}.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(cols)
         for r in rows:
-            f.write(",".join(str(r.get(c, "")) for c in cols) + "\n")
+            w.writerow(["" if r.get(c) is None else r.get(c) for c in cols])
 
     def cell(c, v):
         if v is None or v == "" or (isinstance(v, float) and np.isnan(v)):
