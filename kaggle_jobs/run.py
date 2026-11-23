@@ -21,6 +21,8 @@ def jobs_t12(sm):
             ("t1_p3", f"python -m task1_compress.run --stage p3{s}", ["t1_prune"]),
             ("t1_quant", f"python -m task1_compress.run --stage quant{s}", ["t1_prune"]),
             ("t1_q3", f"python -m task1_compress.run --stage q3{s}", ["t1_quant"])]
+    if not sm:  # rerun of the Task 3 real-model checks (failed in the t3 session on an EOS-truncation index bug)
+        gpu0.append(("t3_validate_real", "python -m task3_specdec.validate real", []))
     gpu1 = [("t2_partA", f"python -m task2_attention.partA{s}", []),
             ("t2_partC_run", f"python -m task2_attention.partC run{s}", []),
             ("t2_partC_bench", f"python -m task2_attention.partC bench{s}", []),

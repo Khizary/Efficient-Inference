@@ -126,8 +126,9 @@ def real(smoke):
             full_ids = torch.tensor([ids + r["tokens"]], device="cuda")
             tf = probs(target(input_ids=full_ids).logits[0])
             df = probs(draft(input_ids=full_ids).logits[0])
-            et = [float(0.5 * (row - tf[len(ids) - 1 + k]).abs().sum()) for k, row in r["rec_target"]]
-            ed = [float(0.5 * (row - df[len(ids) - 1 + k]).abs().sum()) for k, row in r["rec_draft"]]
+            # rows recorded after an EOS emitted mid-round predict tokens that were never output: compare emitted positions only
+            et = [float(0.5 * (row - tf[len(ids) - 1 + k]).abs().sum()) for k, row in r["rec_target"] if k < r["n"]]
+            ed = [float(0.5 * (row - df[len(ids) - 1 + k]).abs().sum()) for k, row in r["rec_draft"] if k < r["n"]]
             cc.append({"id": t["id"], "gamma": gamma, "n": r["n"], "rounds": r["rounds"], "full_accept_rounds": sum(x["accepted"] == x["g"] and x["g"] > 0 for x in r["round_log"]),
                        "target_rows": len(et), "target_tv_max": max(et), "target_tv_mean": float(np.mean(et)),
                        "draft_rows": len(ed), "draft_tv_max": max(ed) if ed else None, "draft_tv_mean": float(np.mean(ed)) if ed else None})
@@ -141,7 +142,7 @@ def real(smoke):
         r = speculative(target, target, ids, 4, 40, gen, record=True)
         full_ids = torch.tensor([ids + r["tokens"]], device="cuda")
         tf = probs(target(input_ids=full_ids).logits[0])
-        et = [float(0.5 * (row - tf[len(ids) - 1 + k]).abs().sum()) for k, row in r["rec_target"]]
+        et = [float(0.5 * (row - tf[len(ids) - 1 + k]).abs().sum()) for k, row in r["rec_target"] if k < r["n"]]
         bonus.append({"id": t["id"], "accepted_over_examined": r["accepted"] / max(1, r["examined"]),
                       "full_accept_rounds": sum(x["accepted"] == x["g"] and x["g"] > 0 for x in r["round_log"]), "rounds": r["rounds"],
                       "target_tv_max": max(et)})
