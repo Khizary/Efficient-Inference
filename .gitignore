@@ -1,0 +1,12 @@
+localonly/
+outputs/
+kaggle_deploy/
+kaggle_output/
+data_repo/
+__pycache__/
+*.pyc
+.venv/
+*.pt
+*.safetensors
+*.npy
+ATML_PA4.pdf

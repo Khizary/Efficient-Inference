@@ -1,0 +1,10 @@
+# GPU work ran on Kaggle (GPU T4 x2) with the Kaggle image's torch, plus the pins the brief requires:
+transformers==4.57.1
+huggingface_hub==0.36.2
+datasets>=3,<5
+numpy
+scipy
+safetensors
+# local analysis only
+pandas
+matplotlib
