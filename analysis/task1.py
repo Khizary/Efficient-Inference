@@ -64,13 +64,16 @@ def summary(C, P):
     for c, r in C.items():
         st = r.get("storage", {})
         nhs = r["hellaswag"]["n"]
-        bhs = P["fp16"]["hellaswag"][:nhs]
-        dn = np.mean([(e["pred_norm"] == e["gold"]) - (b["pred_norm"] == b["gold"]) for e, b in zip(P[c]["hellaswag"], bhs)])
+        nd = r["hellaswag_diag512"]["n"]
+        # paired delta on the diagnostic subset (first 512 manifest IDs), which every condition has
+        dn = np.mean([(e["pred_norm"] == e["gold"]) - (b["pred_norm"] == b["gold"])
+                      for e, b in zip(P[c]["hellaswag"][:nd], P["fp16"]["hellaswag"][:nd])])
         rows.append({"cond": lab(c), "key": c, "wiki_ppl": r["wikitext2"]["ppl"], "c4_ppl": r["c4"]["ppl"],
                      "d_wiki": r["wikitext2"]["ppl"] - base["wikitext2"]["ppl"], "d_c4": r["c4"]["ppl"] - base["c4"]["ppl"],
                      "wiki_nll": r["wikitext2"]["mean_nll"], "c4_nll": r["c4"]["mean_nll"],
                      "hs_acc": 100 * r["hellaswag"]["acc"], "hs_acc_norm": 100 * r["hellaswag"]["acc_norm"], "hs_n": nhs,
                      "hs512_acc_norm": 100 * r["hellaswag_diag512"]["acc_norm"], "d_hs_norm_pp": 100 * dn,
+                     "hs2000_acc_norm": 100 * r["hellaswag"]["acc_norm"] if nhs >= 2000 else None,
                      "dev_ppl": r["dev"]["ppl"], "sparsity": st.get("eligible_sparsity"),
                      "eligible_MB": (st.get("packed_eligible_bytes") or st.get("sparse16_eligible_bytes") or 2 * st["eligible_params"]) / 1e6,
                      "total_MB": (st.get("packed_total_bytes") or st.get("sparse16_total_bytes") or st["dense_fp16_bytes"]) / 1e6,
@@ -80,11 +83,11 @@ def summary(C, P):
                      "decode_ms_tok": r["latency"]["decode64_after512"]["ms_per_token"],
                      "peak_gb": r["latency"]["prefill_2048"]["peak_alloc_gb"]})
     f2 = lambda v: f"{v:.2f}"
-    write_table(rows, ["cond", "wiki_ppl", "c4_ppl", "hs_acc", "hs_acc_norm", "hs_n", "d_hs_norm_pp", "sparsity", "total_MB", "bits_per_w"],
-                "t1_summary", {"wiki_ppl": f2, "c4_ppl": f2, "hs_acc": f2, "hs_acc_norm": f2, "d_hs_norm_pp": lambda v: f"{v:+.2f}",
+    write_table(rows, ["cond", "wiki_ppl", "c4_ppl", "hs512_acc_norm", "d_hs_norm_pp", "hs2000_acc_norm", "sparsity", "total_MB", "bits_per_w"],
+                "t1_summary", {"wiki_ppl": f2, "c4_ppl": f2, "hs512_acc_norm": f2, "hs2000_acc_norm": f2, "d_hs_norm_pp": lambda v: f"{v:+.2f}",
                                "sparsity": lambda v: f"{100 * v:.1f}%", "total_MB": lambda v: f"{v:.0f}", "bits_per_w": f2},
-                {"cond": "Condition", "wiki_ppl": "Wiki PPL", "c4_ppl": "C4 PPL", "hs_acc": "HS acc", "hs_acc_norm": "HS norm", "hs_n": "n",
-                 "d_hs_norm_pp": "$\\Delta$ norm (pp)", "sparsity": "Sparsity", "total_MB": "MB", "bits_per_w": "bits/w"})
+                {"cond": "Condition", "wiki_ppl": "Wiki PPL", "c4_ppl": "C4 PPL", "hs512_acc_norm": "HS-512 norm",
+                 "d_hs_norm_pp": "$\\Delta$ vs FP16 (pp)", "hs2000_acc_norm": "HS-2000 norm", "sparsity": "Sparsity", "total_MB": "MB", "bits_per_w": "bits/w"})
     write_table(rows, ["cond", "compress_s", "prefill512_ms", "prefill2048_ms", "decode_ms_tok", "peak_gb", "eligible_MB", "total_MB"],
                 "t1_resources", {"compress_s": lambda v: f"{v:.0f}", "prefill512_ms": lambda v: f"{v:.1f}", "prefill2048_ms": lambda v: f"{v:.1f}",
                                  "decode_ms_tok": lambda v: f"{v:.1f}", "peak_gb": f2, "eligible_MB": lambda v: f"{v:.0f}", "total_MB": lambda v: f"{v:.0f}"})
@@ -234,7 +237,8 @@ def calib_vs_heldout(C):
             ax[1].scatter([c["calib_mean_rel_err_32seq"] for c in v["candidates"]], [c["dev_ppl"] for c in v["candidates"]], s=14,
                           color=style(i)["color"], marker=style(i)["marker"], label=f"P3 candidates {key}")
         ax[1].set_xlabel("calibration rel. layer error (32 seq)")
-        ax[1].set_ylabel("C4 development perplexity")
+        ax[1].set_ylabel("C4 development perplexity (log)")
+        ax[1].set_yscale("log")
         ax[1].legend()
     fig.tight_layout()
     save(fig, "t1_calib_vs_heldout")
