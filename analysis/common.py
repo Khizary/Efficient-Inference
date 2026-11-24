@@ -75,11 +75,17 @@ def write_table(rows, cols, name, fmt=None, header=None):
             return "--"
         return fmt[c](v) if c in fmt else (f"{v:.3f}" if isinstance(v, float) else str(v))
 
+    def numeric(c):
+        vals = [r.get(c) for r in rows if r.get(c) not in (None, "")]
+        return bool(vals) and all(isinstance(v, (int, float, np.integer, np.floating)) and not isinstance(v, bool) for v in vals)
+
+    spec = "".join("r" if numeric(c) else "l" for c in cols)
     with open(f"{TAB}/{name}.tex", "w") as f:
-        f.write("\\toprule\n" + " & ".join((header or {}).get(c, c).replace("_", "\\_") for c in cols) + " \\\\\n\\midrule\n")
+        f.write(f"\\begin{{tabular}}{{{spec}}}\n")
+        f.write("\\toprule\n" + " & ".join((header or {}).get(c, c).replace("_", "\\_").replace("%", "\\%") for c in cols) + " \\\\\n\\midrule\n")
         for r in rows:
             f.write(" & ".join(cell(c, r.get(c)).replace("_", "\\_").replace("%", "\\%") for c in cols) + " \\\\\n")
-        f.write("\\bottomrule\n")
+        f.write("\\bottomrule\n\\end{tabular}\n")
 
 
 def wjson(obj, name):
