@@ -1,0 +1,10 @@
+\toprule
+method & frac\_budget & compress\_ms & suffix\_ms & decode\_ms & peak\_gb \\
+\midrule
+FP16 (full) & 348.6 & 0.0 & 52.0 & 271.1 & 3.18 \\
+Sink+recent FP16 & 99.9 & 11.9 & 51.0 & 257.6 & 3.08 \\
+Question-aware FP16 & 100.0 & 18.6 & 52.3 & 263.0 & 3.08 \\
+INT4 token-wise K/V & 100.0 & 58.0 & 77.4 & 379.4 & 3.29 \\
+INT4 ch-K / tok-V & 100.0 & 58.0 & 77.9 & 272.6 & 3.29 \\
+Hybrid FP16 + INT2 & 97.0 & 83.2 & 51.3 & 268.3 & 3.29 \\
+\bottomrule

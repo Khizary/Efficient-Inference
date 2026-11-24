@@ -1,0 +1,118 @@
+{
+  "awq_fold_check.json": {
+    "max_abs_logit_diff": 0.2744140625,
+    "mean_abs_logit_diff": 0.004849407356232405,
+    "ref_logit_abs_mean": 2.7395291328430176,
+    "kl_ref_to_folded": 1.656476524658501e-05,
+    "top1_agreement": 0.99609375,
+    "n_tokens": 1024,
+    "note": "FP16 fold of RMSNorm/up_proj scales and W*s, no rounding; differences are FP16 rounding only"
+  },
+  "setup.json": {
+    "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "enumeration": {
+      "n_eligible_matrices": 196,
+      "n_linear_in_blocks": 196,
+      "tied_embeddings": true,
+      "unique_params": 1543714304,
+      "eligible_params": 1310195712,
+      "uncompressed_params": 233518592,
+      "uncompressed_by_kind": {
+        "embed/lm_head (tied)": 233373696,
+        "bias": 57344,
+        "norm": 87552
+      },
+      "eligible_shapes": {
+        "q_proj": [
+          1536,
+          1536
+        ],
+        "k_proj": [
+          256,
+          1536
+        ],
+        "v_proj": [
+          256,
+          1536
+        ],
+        "o_proj": [
+          1536,
+          1536
+        ],
+        "gate_proj": [
+          8960,
+          1536
+        ],
+        "up_proj": [
+          8960,
+          1536
+        ],
+        "down_proj": [
+          1536,
+          8960
+        ]
+      },
+      "eligible_have_bias": {
+        "q_proj": true,
+        "k_proj": true,
+        "v_proj": true,
+        "o_proj": false,
+        "gate_proj": false,
+        "up_proj": false,
+        "down_proj": false
+      },
+      "dense_fp16_bytes": 3087428608
+    },
+    "eval": {
+      "wikitext2_windows": 437,
+      "wikitext2_scored": 50000,
+      "c4_windows": 177,
+      "c4_scored": 50000,
+      "hellaswag_n": 2000,
+      "hellaswag_diag_n": 512,
+      "hellaswag_format": "lm-eval-harness hellaswag v1.0: context = preprocess(activity_label + ': ' + ctx_a + ' ' + ctx_b.capitalize()), continuation = ' ' + preprocess(ending); acc_norm divides by len(ending) chars",
+      "hellaswag_first_items": [
+        {
+          "order": 0,
+          "query": "Clean and jerk: A lady walks to a barbell. She bends down and grabs the pole. The lady",
+          "choices": [
+            "swings and lands in her arms.",
+            "pulls the barbell forward.",
+            "pulls a rope attached to the barbell.",
+            "stands and lifts the weight over her head."
+          ],
+          "gold": 3
+        },
+        {
+          "order": 1,
+          "query": "Sumo: A cartoon animation video is shown with people wandering around and rockets being shot. Two men",
+          "choices": [
+            "fight robots of evil and ends with a to be continued.",
+            "are then shown in closeups shooting a shot put.",
+            "push a child in a speedboat in the water.",
+            "look in the cameraman's eye and smile."
+          ],
+          "gold": 0
+        },
+        {
+          "order": 2,
+          "query": "Sharpening knives: The stone particles stick to the wet piece of wood. He then takes the knife and sharpens it against the wood piece. He",
+          "choices": [
+            "then cuts off the excess hair of the wood.",
+            "scrapes the wood with a broom in the cutting tool used in sharpening the instrument.",
+            "writes on the board again.",
+            "then notices a little black and green poisonous frog sitting next to him."
+          ],
+          "gold": 3
+        }
+      ]
+    },
+    "quantizer": {
+      "group": 128,
+      "scheme": "asymmetric uniform, round-to-nearest, no clipping search",
+      "scale": "(max-min)/(2^b-1) stored FP16",
+      "zero_point": "round(-min/s) clipped to [0,2^b-1], stored uint8",
+      "packing": "row-major bit-packed codes, byte-aligned per matrix; no padding needed (d_in in {1536, 8960} divisible by 128)"
+    }
+  }
+}

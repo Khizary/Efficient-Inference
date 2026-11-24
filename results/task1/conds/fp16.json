@@ -1,0 +1,110 @@
+{
+  "cond": "fp16",
+  "family": "baseline",
+  "compress_s": 0.003007650375366211,
+  "dev": {
+    "scored_tokens": 16352,
+    "mean_nll": 2.5267345965958388,
+    "ppl": 12.512580730341112,
+    "windows": 32
+  },
+  "wikitext2": {
+    "scored_tokens": 50000,
+    "mean_nll": 2.7792623832702636,
+    "ppl": 16.10713567243724,
+    "windows": 437
+  },
+  "c4": {
+    "scored_tokens": 50000,
+    "mean_nll": 2.705531771850586,
+    "ppl": 14.962271089962226,
+    "windows": 177
+  },
+  "hellaswag": {
+    "n": 2000,
+    "acc": 0.504,
+    "acc_norm": 0.694
+  },
+  "hellaswag_diag512": {
+    "n": 512,
+    "acc": 0.462890625,
+    "acc_norm": 0.58203125
+  },
+  "hellaswag_scope": "full",
+  "eval_s": 165.29476046562195,
+  "latency": {
+    "prefill_512": {
+      "median_s": 0.13481732900004317,
+      "mean_s": 0.13530371660000357,
+      "std_s": 0.0017314527409791414,
+      "reps": 5,
+      "warmup": 2,
+      "all_s": [
+        0.13481732900004317,
+        0.13468654999996943,
+        0.13564644600000975,
+        0.13832659799999192,
+        0.1330416600000035
+      ],
+      "peak_alloc_gb": 2.944143295288086
+    },
+    "prefill_2048": {
+      "median_s": 0.8548616049999964,
+      "mean_s": 0.8552669767999987,
+      "std_s": 0.003982736765178542,
+      "reps": 5,
+      "warmup": 2,
+      "all_s": [
+        0.8523547070000177,
+        0.8503418820000093,
+        0.8548616049999964,
+        0.8568946119999623,
+        0.8618820780000078
+      ],
+      "peak_alloc_gb": 3.451740264892578
+    },
+    "decode64_after512": {
+      "median_s": 3.1741398679999975,
+      "mean_s": 3.3016147578000075,
+      "std_s": 0.2893459250239734,
+      "reps": 5,
+      "warmup": 2,
+      "all_s": [
+        3.123640873999989,
+        3.1753623360000347,
+        3.1558314689999634,
+        3.1741398679999975,
+        3.879099242000052
+      ],
+      "ms_per_token": 49.59593543749996,
+      "peak_alloc_gb": 2.944143295288086
+    },
+    "note": "dense FP16 execution (masked zeros / fake-quantized weights use the same dense kernels)"
+  },
+  "continuations": [
+    {
+      "prompt": "The capital of France is",
+      "continuation": " Paris. The capital of France is also the capital of the European Union. The capital of France is also the capital of the European Union. The capital of France"
+    },
+    {
+      "prompt": "In 1905, Albert Einstein published",
+      "continuation": " his theory of special relativity, which revolutionized our understanding of space and time. The theory introduced the concept of spacetime, where space and time are intertwined"
+    },
+    {
+      "prompt": "def fibonacci(n):\n    ",
+      "continuation": " if n == 0:\n         return 0\n     elif n == 1:\n         return 1\n     else:\n         return fibonacci(n-1"
+    },
+    {
+      "prompt": "The three primary colors are",
+      "continuation": " red, green, and blue. These three colors can be mixed in different proportions to create any color. For example, red and green mixed together create yellow."
+    }
+  ],
+  "layer_errors": {},
+  "mean_rel_layer_error": 0.0,
+  "storage": {
+    "dense_fp16_bytes": 3087428608,
+    "uncompressed_params": 233518592,
+    "uncompressed_fp16_bytes": 467037184,
+    "eligible_params": 1310195712
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "accuracy": {
+    "fp16": 1.0,
+    "sink_recent": 0.3333333333333333,
+    "qaware": 1.0,
+    "int4_token": 0.0,
+    "int4_kivi": 1.0,
+    "hybrid": 0.9944444444444445
+  },
+  "n_prompts": 180,
+  "methods": [
+    "fp16",
+    "sink_recent",
+    "qaware",
+    "int4_token",
+    "int4_kivi",
+    "hybrid"
+  ],
+  "max_new_tokens": 8,
+  "group": 64,
+  "sink": 8,
+  "recent": 64,
+  "extractor": "first 5-digit run in the decoded greedy output",
+  "prompt_format": "Qwen chat template (default system prompt), user = user_text, add_generation_prompt",
+  "split": "pre-question context = tokens before the first token starting at 'QUESTION_BEGIN'",
+  "retention_parameters": "fixed by the brief (8 sink, 64 recent); no development tuning",
+  "smoke": false
+}

@@ -2,5 +2,534 @@
   "toy": {
     "pass": true,
     "min_expected": 600.0000517815351
+  },
+  "real": {
+    "tokenizer": {
+      "n_prompts": 160,
+      "chat_ids_identical": true,
+      "vocab_target": 151665,
+      "vocab_draft": 151665,
+      "lm_head_rows_target": 151936,
+      "lm_head_rows_draft": 151936,
+      "eos_ids": [
+        151645,
+        151643
+      ],
+      "example_template": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nQ?<|im_end|>\n<|im_start|>assistant\n"
+    },
+    "pass": {
+      "split_prefill": true,
+      "cache_tv_max_below_0.05_fp16": true,
+      "split_prefill_tv_max": 0.003304204670712352,
+      "truncation": true,
+      "eos": true,
+      "reproducible": true
+    },
+    "split_prefill": [
+      {
+        "id": "GSM8K-0000",
+        "model": "target",
+        "max_abs_logit": 0.025390625,
+        "argmax_equal": true,
+        "tv": 0.00042451763874851167
+      },
+      {
+        "id": "GSM8K-0000",
+        "model": "draft",
+        "max_abs_logit": 0.0263671875,
+        "argmax_equal": true,
+        "tv": 0.0013659251853823662
+      },
+      {
+        "id": "GSM8K-0001",
+        "model": "target",
+        "max_abs_logit": 0.0234375,
+        "argmax_equal": true,
+        "tv": 0.0025192168541252613
+      },
+      {
+        "id": "GSM8K-0001",
+        "model": "draft",
+        "max_abs_logit": 0.0234375,
+        "argmax_equal": true,
+        "tv": 1.9410157619859092e-05
+      },
+      {
+        "id": "GSM8K-0002",
+        "model": "target",
+        "max_abs_logit": 0.025390625,
+        "argmax_equal": true,
+        "tv": 0.00014804281818214804
+      },
+      {
+        "id": "GSM8K-0002",
+        "model": "draft",
+        "max_abs_logit": 0.02392578125,
+        "argmax_equal": true,
+        "tv": 0.0029617061372846365
+      },
+      {
+        "id": "SHORT-familiar-0000",
+        "model": "target",
+        "max_abs_logit": 0.03125,
+        "argmax_equal": true,
+        "tv": 3.7013009546171816e-07
+      },
+      {
+        "id": "SHORT-familiar-0000",
+        "model": "draft",
+        "max_abs_logit": 0.0244140625,
+        "argmax_equal": true,
+        "tv": 0.000644595071207732
+      },
+      {
+        "id": "SHORT-familiar-0015",
+        "model": "target",
+        "max_abs_logit": 0.0625,
+        "argmax_equal": true,
+        "tv": 2.5165963961626403e-06
+      },
+      {
+        "id": "SHORT-familiar-0015",
+        "model": "draft",
+        "max_abs_logit": 0.03125,
+        "argmax_equal": true,
+        "tv": 4.130481829633936e-05
+      },
+      {
+        "id": "SHORT-shifted-0005",
+        "model": "target",
+        "max_abs_logit": 0.041015625,
+        "argmax_equal": true,
+        "tv": 0.003304204670712352
+      },
+      {
+        "id": "SHORT-shifted-0005",
+        "model": "draft",
+        "max_abs_logit": 0.0322265625,
+        "argmax_equal": true,
+        "tv": 0.000479685899335891
+      }
+    ],
+    "cache_consistency": [
+      {
+        "id": "GSM8K-0000",
+        "gamma": 2,
+        "n": 48,
+        "rounds": 21,
+        "full_accept_rounds": 11,
+        "target_rows": 48,
+        "target_tv_max": 0.005643066950142384,
+        "target_tv_mean": 0.0008768580396827744,
+        "draft_rows": 37,
+        "draft_tv_max": 0.01022958755493164,
+        "draft_tv_mean": 0.001843279977585875
+      },
+      {
+        "id": "GSM8K-0000",
+        "gamma": 4,
+        "n": 48,
+        "rounds": 19,
+        "full_accept_rounds": 6,
+        "target_rows": 48,
+        "target_tv_max": 0.004360405262559652,
+        "target_tv_mean": 0.001189083666475077,
+        "draft_rows": 42,
+        "draft_tv_max": 0.007071545347571373,
+        "draft_tv_mean": 0.0016485475732374816
+      },
+      {
+        "id": "GSM8K-0001",
+        "gamma": 2,
+        "n": 48,
+        "rounds": 21,
+        "full_accept_rounds": 12,
+        "target_rows": 48,
+        "target_tv_max": 0.003905890043824911,
+        "target_tv_mean": 0.0009304560186001639,
+        "draft_rows": 36,
+        "draft_tv_max": 0.0046654362231493,
+        "draft_tv_mean": 0.0012080823282087432
+      },
+      {
+        "id": "GSM8K-0001",
+        "gamma": 4,
+        "n": 48,
+        "rounds": 14,
+        "full_accept_rounds": 8,
+        "target_rows": 48,
+        "target_tv_max": 0.004068657290190458,
+        "target_tv_mean": 0.0010234995054641354,
+        "draft_rows": 40,
+        "draft_tv_max": 0.004770709667354822,
+        "draft_tv_mean": 0.0007211330201169375
+      },
+      {
+        "id": "GSM8K-0002",
+        "gamma": 2,
+        "n": 48,
+        "rounds": 18,
+        "full_accept_rounds": 15,
+        "target_rows": 48,
+        "target_tv_max": 0.003907525446265936,
+        "target_tv_mean": 0.0010402370670985484,
+        "draft_rows": 32,
+        "draft_tv_max": 0.0035792766138911247,
+        "draft_tv_mean": 0.0007541184477772855
+      },
+      {
+        "id": "GSM8K-0002",
+        "gamma": 4,
+        "n": 48,
+        "rounds": 13,
+        "full_accept_rounds": 6,
+        "target_rows": 48,
+        "target_tv_max": 0.004597484599798918,
+        "target_tv_mean": 0.0007955639307616336,
+        "draft_rows": 42,
+        "draft_tv_max": 0.003102727932855487,
+        "draft_tv_mean": 0.0005644455680054318
+      },
+      {
+        "id": "SHORT-familiar-0000",
+        "gamma": 2,
+        "n": 2,
+        "rounds": 1,
+        "full_accept_rounds": 1,
+        "target_rows": 2,
+        "target_tv_max": 2.551353827584535e-05,
+        "target_tv_mean": 1.2941747300487805e-05,
+        "draft_rows": 2,
+        "draft_tv_max": 0.000644595071207732,
+        "draft_tv_mean": 0.0003365852498973254
+      },
+      {
+        "id": "SHORT-familiar-0000",
+        "gamma": 4,
+        "n": 2,
+        "rounds": 1,
+        "full_accept_rounds": 1,
+        "target_rows": 2,
+        "target_tv_max": 2.551353827584535e-05,
+        "target_tv_mean": 1.2941747300487805e-05,
+        "draft_rows": 2,
+        "draft_tv_max": 0.000644595071207732,
+        "draft_tv_mean": 0.0003365852498973254
+      },
+      {
+        "id": "SHORT-familiar-0015",
+        "gamma": 2,
+        "n": 2,
+        "rounds": 1,
+        "full_accept_rounds": 1,
+        "target_rows": 2,
+        "target_tv_max": 6.172429493744858e-06,
+        "target_tv_mean": 3.446979093268965e-06,
+        "draft_rows": 2,
+        "draft_tv_max": 0.00034214643528684974,
+        "draft_tv_mean": 0.00019172562679159455
+      },
+      {
+        "id": "SHORT-familiar-0015",
+        "gamma": 4,
+        "n": 2,
+        "rounds": 1,
+        "full_accept_rounds": 1,
+        "target_rows": 2,
+        "target_tv_max": 7.021715646260418e-06,
+        "target_tv_mean": 4.065591042490269e-06,
+        "draft_rows": 2,
+        "draft_tv_max": 0.00034214643528684974,
+        "draft_tv_mean": 0.00019172562679159455
+      },
+      {
+        "id": "SHORT-shifted-0005",
+        "gamma": 2,
+        "n": 48,
+        "rounds": 22,
+        "full_accept_rounds": 12,
+        "target_rows": 48,
+        "target_tv_max": 0.004157004412263632,
+        "target_tv_mean": 0.0014218997218838347,
+        "draft_rows": 35,
+        "draft_tv_max": 0.00724677462130785,
+        "draft_tv_mean": 0.0018461474916185645
+      },
+      {
+        "id": "SHORT-shifted-0005",
+        "gamma": 4,
+        "n": 48,
+        "rounds": 13,
+        "full_accept_rounds": 7,
+        "target_rows": 48,
+        "target_tv_max": 0.006588113494217396,
+        "target_tv_mean": 0.0008832889445437216,
+        "draft_rows": 41,
+        "draft_tv_max": 0.00724677462130785,
+        "draft_tv_mean": 0.0009848863930456656
+      }
+    ],
+    "bonus_path_draft_equals_target": [
+      {
+        "id": "GSM8K-0000",
+        "accepted_over_examined": 1.0,
+        "full_accept_rounds": 8,
+        "rounds": 8,
+        "target_tv_max": 0.0058213816955685616
+      },
+      {
+        "id": "GSM8K-0001",
+        "accepted_over_examined": 1.0,
+        "full_accept_rounds": 8,
+        "rounds": 8,
+        "target_tv_max": 0.007911927066743374
+      }
+    ],
+    "misc": [
+      {
+        "case": "eos",
+        "id": "SHORT-familiar-0000",
+        "n": 2,
+        "last_is_eos": true,
+        "eos_count": 1,
+        "text": "May<|im_end|>"
+      },
+      {
+        "case": "eos",
+        "id": "SHORT-familiar-0001",
+        "n": 12,
+        "last_is_eos": true,
+        "eos_count": 1,
+        "text": "The number of crates purchased is 888.<|im_end|>"
+      },
+      {
+        "case": "eos",
+        "id": "SHORT-familiar-0002",
+        "n": 29,
+        "last_is_eos": true,
+        "eos_count": 1,
+        "text": "The destination code in the shipping label is PK, and the serial number is 253. Therefore, the destination code is PK.<|im_end|>"
+      },
+      {
+        "case": "truncation",
+        "max_new": 1,
+        "gamma": 1,
+        "n": 1,
+        "ok": true,
+        "proposal_lengths": [
+          0
+        ]
+      },
+      {
+        "case": "truncation",
+        "max_new": 1,
+        "gamma": 2,
+        "n": 1,
+        "ok": true,
+        "proposal_lengths": [
+          0
+        ]
+      },
+      {
+        "case": "truncation",
+        "max_new": 1,
+        "gamma": 3,
+        "n": 1,
+        "ok": true,
+        "proposal_lengths": [
+          0
+        ]
+      },
+      {
+        "case": "truncation",
+        "max_new": 1,
+        "gamma": 4,
+        "n": 1,
+        "ok": true,
+        "proposal_lengths": [
+          0
+        ]
+      },
+      {
+        "case": "truncation",
+        "max_new": 1,
+        "gamma": 6,
+        "n": 1,
+        "ok": true,
+        "proposal_lengths": [
+          0
+        ]
+      },
+      {
+        "case": "truncation",
+        "max_new": 2,
+        "gamma": 1,
+        "n": 2,
+        "ok": true,
+        "proposal_lengths": [
+          1
+        ]
+      },
+      {
+        "case": "truncation",
+        "max_new": 2,
+        "gamma": 2,
+        "n": 2,
+        "ok": true,
+        "proposal_lengths": [
+          1
+        ]
+      },
+      {
+        "case": "truncation",
+        "max_new": 2,
+        "gamma": 3,
+        "n": 2,
+        "ok": true,
+        "proposal_lengths": [
+          1
+        ]
+      },
+      {
+        "case": "truncation",
+        "max_new": 2,
+        "gamma": 4,
+        "n": 2,
+        "ok": true,
+        "proposal_lengths": [
+          1
+        ]
+      },
+      {
+        "case": "truncation",
+        "max_new": 2,
+        "gamma": 6,
+        "n": 2,
+        "ok": true,
+        "proposal_lengths": [
+          1
+        ]
+      },
+      {
+        "case": "truncation",
+        "max_new": 3,
+        "gamma": 1,
+        "n": 3,
+        "ok": true,
+        "proposal_lengths": [
+          1,
+          0
+        ]
+      },
+      {
+        "case": "truncation",
+        "max_new": 3,
+        "gamma": 2,
+        "n": 3,
+        "ok": true,
+        "proposal_lengths": [
+          2
+        ]
+      },
+      {
+        "case": "truncation",
+        "max_new": 3,
+        "gamma": 3,
+        "n": 3,
+        "ok": true,
+        "proposal_lengths": [
+          2,
+          1
+        ]
+      },
+      {
+        "case": "truncation",
+        "max_new": 3,
+        "gamma": 4,
+        "n": 3,
+        "ok": true,
+        "proposal_lengths": [
+          2
+        ]
+      },
+      {
+        "case": "truncation",
+        "max_new": 3,
+        "gamma": 6,
+        "n": 3,
+        "ok": true,
+        "proposal_lengths": [
+          2,
+          1
+        ]
+      },
+      {
+        "case": "truncation",
+        "max_new": 5,
+        "gamma": 1,
+        "n": 5,
+        "ok": true,
+        "proposal_lengths": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "case": "truncation",
+        "max_new": 5,
+        "gamma": 2,
+        "n": 5,
+        "ok": true,
+        "proposal_lengths": [
+          2,
+          1
+        ]
+      },
+      {
+        "case": "truncation",
+        "max_new": 5,
+        "gamma": 3,
+        "n": 5,
+        "ok": true,
+        "proposal_lengths": [
+          3,
+          0
+        ]
+      },
+      {
+        "case": "truncation",
+        "max_new": 5,
+        "gamma": 4,
+        "n": 5,
+        "ok": true,
+        "proposal_lengths": [
+          4
+        ]
+      },
+      {
+        "case": "truncation",
+        "max_new": 5,
+        "gamma": 6,
+        "n": 5,
+        "ok": true,
+        "proposal_lengths": [
+          4
+        ]
+      },
+      {
+        "case": "reproducible_same_seed",
+        "equal": true
+      },
+      {
+        "case": "target_only_reference",
+        "n": 32,
+        "target_passes": 32
+      },
+      {
+        "case": "padding",
+        "note": "the sampler runs one sequence at a time (batch 1), so no padding tokens enter either cache"
+      }
+    ]
   }
 }

@@ -1,0 +1,12 @@
+\toprule
+factor & level & n & fp16 & sink\_recent & qaware & int4\_token & int4\_kivi & hybrid \\
+\midrule
+target\_tokens & 2048 & 90 & 100.0 & 33.3 & 100.0 & 0.0 & 100.0 & 98.9 \\
+target\_tokens & 4096 & 90 & 100.0 & 33.3 & 100.0 & 0.0 & 100.0 & 100.0 \\
+position & end & 60 & 100.0 & 100.0 & 100.0 & 0.0 & 100.0 & 100.0 \\
+position & middle & 60 & 100.0 & 0.0 & 100.0 & 0.0 & 100.0 & 98.3 \\
+position & start & 60 & 100.0 & 0.0 & 100.0 & 0.0 & 100.0 & 100.0 \\
+distractors & 0 & 60 & 100.0 & 33.3 & 100.0 & 0.0 & 100.0 & 100.0 \\
+distractors & 2 & 60 & 100.0 & 33.3 & 100.0 & 0.0 & 100.0 & 100.0 \\
+distractors & 8 & 60 & 100.0 & 33.3 & 100.0 & 0.0 & 100.0 & 98.3 \\
+\bottomrule

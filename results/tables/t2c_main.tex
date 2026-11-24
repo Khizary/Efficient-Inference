@@ -1,0 +1,10 @@
+\toprule
+method & EM (%) & EM | ref ok & ref NLL & KL post-prefill & KL TF & evidence kept (%) & bytes / FP16 (%) & K rel err & V rel err \\
+\midrule
+FP16 (full) & 100.0 & 100.0 & 0.01 & 0.000 & 0.000 & -- & 100.0 & -- & -- \\
+Sink+recent FP16 & 33.3 & 33.3 & 9.17 & 2.098 & 1.526 & 33.3 & 28.7 & -- & -- \\
+Question-aware FP16 & 100.0 & 100.0 & 0.01 & 0.001 & 0.000 & 95.5 & 28.7 & -- & -- \\
+INT4 token-wise K/V & 0.0 & 0.0 & 39.84 & 5.591 & 6.637 & -- & 28.7 & 0.147 & 0.098 \\
+INT4 ch-K / tok-V & 100.0 & 100.0 & 0.01 & 0.002 & 0.000 & -- & 28.7 & 0.007 & 0.098 \\
+Hybrid FP16 + INT2 & 99.4 & 99.4 & 0.03 & 0.004 & 0.004 & 91.6 & 27.8 & 0.032 & 0.464 \\
+\bottomrule

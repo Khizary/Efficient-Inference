@@ -1,0 +1,179 @@
+{
+  "prefill_and_scoring": {
+    "prefill_ms": 2553.408165111098,
+    "scoring_ms": 89.38654317778274,
+    "prefill_peak_gb": 4.922828086217245
+  },
+  "mean_L_ctx": {
+    "2048": 2627.722222222222,
+    "4096": 5216.855555555556
+  },
+  "L_ctx_range": [
+    2605,
+    5243
+  ],
+  "n_prompts": 180,
+  "fp16_reference_accuracy": 1.0,
+  "c1": [
+    {
+      "id": "KV-2048-start-0-00",
+      "L_ctx": 2633,
+      "full_vs_split_max_abs_logit": 0.0546875,
+      "full_vs_split_argmax_equal": true,
+      "generate_tokens": [
+        17,
+        21,
+        23,
+        18,
+        21,
+        151645
+      ],
+      "edit_path_tokens": [
+        17,
+        21,
+        23,
+        18,
+        21,
+        151645
+      ],
+      "tokens_equal": true,
+      "logits_finite": true
+    },
+    {
+      "id": "KV-2048-start-2-00",
+      "L_ctx": 2639,
+      "full_vs_split_max_abs_logit": 0.056640625,
+      "full_vs_split_argmax_equal": true,
+      "generate_tokens": [
+        21,
+        23,
+        17,
+        20,
+        16,
+        151645
+      ],
+      "edit_path_tokens": [
+        21,
+        23,
+        17,
+        20,
+        16,
+        151645
+      ],
+      "tokens_equal": true,
+      "logits_finite": true
+    },
+    {
+      "id": "KV-2048-start-8-00",
+      "L_ctx": 2607,
+      "full_vs_split_max_abs_logit": 0.04296875,
+      "full_vs_split_argmax_equal": true,
+      "generate_tokens": [
+        21,
+        22,
+        15,
+        18,
+        15,
+        151645
+      ],
+      "edit_path_tokens": [
+        21,
+        22,
+        15,
+        18,
+        15,
+        151645
+      ],
+      "tokens_equal": true,
+      "logits_finite": true
+    },
+    {
+      "id": "KV-2048-middle-0-00",
+      "L_ctx": 2642,
+      "full_vs_split_max_abs_logit": 0.09375,
+      "full_vs_split_argmax_equal": true,
+      "generate_tokens": [
+        18,
+        17,
+        15,
+        20,
+        21,
+        151645
+      ],
+      "edit_path_tokens": [
+        18,
+        17,
+        15,
+        20,
+        21,
+        151645
+      ],
+      "tokens_equal": true,
+      "logits_finite": true
+    },
+    {
+      "id": "KV-2048-middle-2-00",
+      "L_ctx": 2635,
+      "full_vs_split_max_abs_logit": 0.04541015625,
+      "full_vs_split_argmax_equal": true,
+      "generate_tokens": [
+        19,
+        24,
+        16,
+        16,
+        20,
+        151645
+      ],
+      "edit_path_tokens": [
+        19,
+        24,
+        16,
+        16,
+        20,
+        151645
+      ],
+      "tokens_equal": true,
+      "logits_finite": true
+    },
+    {
+      "id": "KV-2048-middle-8-00",
+      "L_ctx": 2613,
+      "full_vs_split_max_abs_logit": 0.046875,
+      "full_vs_split_argmax_equal": true,
+      "generate_tokens": [
+        23,
+        19,
+        20,
+        21,
+        16,
+        151645
+      ],
+      "edit_path_tokens": [
+        23,
+        19,
+        20,
+        21,
+        16,
+        151645
+      ],
+      "tokens_equal": true,
+      "logits_finite": true
+    }
+  ],
+  "budget_bytes_mean": {
+    "fp16": 112459867.02222222,
+    "sink_recent": 32197389.68888889,
+    "qaware": 32217175.2,
+    "int4_token": 32226053.68888889,
+    "int4_kivi": 32226053.68888889,
+    "hybrid": 31206235.2
+  },
+  "decode_tail_bytes_mean": {
+    "fp16": 1108650.6666666667,
+    "sink_recent": 1109128.5333333334,
+    "qaware": 1108650.6666666667,
+    "int4_token": 1270806.7555555555,
+    "int4_kivi": 1220790.0444444444,
+    "hybrid": 1108650.6666666667
+  }
+}

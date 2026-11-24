@@ -1,0 +1,423 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B",
+  "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "source_revisions": {
+    "c4": "1588ec454efa1a09f29cd18ddd04fe05fc8653a2",
+    "wikitext": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "hellaswag": "218ec52e09a7e7462a5400043bb9a69a41d06b76",
+    "gsm8k": "740312add88f781978c0658806c59bc2815b9866",
+    "model_base": "8faed761d45a263340a0528343f099c05c9a4323",
+    "model_target": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "model_draft": "7ae557604adf67be50417f59c2c2f167def9a775"
+  },
+  "env": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.1",
+    "cuda": "13.0",
+    "cudnn": 92700,
+    "gpus": [
+      "Tesla T4"
+    ],
+    "capability": [
+      [
+        7,
+        5
+      ]
+    ],
+    "huggingface_hub": "0.36.2",
+    "datasets": "4.8.5",
+    "numpy": "2.1.3",
+    "scipy": "1.16.3",
+    "safetensors": "0.8.0",
+    "attn_implementation": "sdpa",
+    "model_dtype": "torch.float16"
+  },
+  "enumeration": {
+    "n_eligible_matrices": 196,
+    "n_linear_in_blocks": 196,
+    "tied_embeddings": true,
+    "unique_params": 1543714304,
+    "eligible_params": 1310195712,
+    "uncompressed_params": 233518592,
+    "uncompressed_by_kind": {
+      "embed/lm_head (tied)": 233373696,
+      "bias": 57344,
+      "norm": 87552
+    },
+    "eligible_shapes": {
+      "q_proj": [
+        1536,
+        1536
+      ],
+      "k_proj": [
+        256,
+        1536
+      ],
+      "v_proj": [
+        256,
+        1536
+      ],
+      "o_proj": [
+        1536,
+        1536
+      ],
+      "gate_proj": [
+        8960,
+        1536
+      ],
+      "up_proj": [
+        8960,
+        1536
+      ],
+      "down_proj": [
+        1536,
+        8960
+      ]
+    },
+    "eligible_have_bias": {
+      "q_proj": true,
+      "k_proj": true,
+      "v_proj": true,
+      "o_proj": false,
+      "gate_proj": false,
+      "up_proj": false,
+      "down_proj": false
+    },
+    "dense_fp16_bytes": 3087428608
+  },
+  "load_s": 9.166072607040405,
+  "calibration": {
+    "n_seq": 128,
+    "seq_len": 512,
+    "c4_train_rows": [
+      60,
+      136,
+      150,
+      162,
+      164,
+      174,
+      186,
+      237,
+      257,
+      258,
+      301,
+      310,
+      342,
+      344,
+      356,
+      400,
+      414,
+      441,
+      449,
+      489,
+      512,
+      560,
+      599,
+      606,
+      637,
+      714,
+      732,
+      773,
+      819,
+      831,
+      834,
+      851,
+      871,
+      872,
+      888,
+      1045,
+      1055,
+      1076,
+      1111,
+      1149,
+      1150,
+      1155,
+      1165,
+      1167,
+      1173,
+      1194,
+      1221,
+      1236,
+      1237,
+      1382,
+      1410,
+      1467,
+      1471,
+      1488,
+      1535,
+      1539,
+      1542,
+      1574,
+      1606,
+      1612,
+      1615,
+      1659,
+      1670,
+      1682,
+      1697,
+      1732,
+      1761,
+      1830,
+      1870,
+      1909,
+      1936,
+      1939,
+      2008,
+      2033,
+      2035,
+      2045,
+      2149,
+      2153,
+      2154,
+      2162,
+      2189,
+      2197,
+      2228,
+      2240,
+      2247,
+      2280,
+      2329,
+      2341,
+      2346,
+      2353,
+      2383,
+      2385,
+      2387,
+      2407,
+      2503,
+      2525,
+      2574,
+      2608,
+      2612,
+      2653,
+      2682,
+      2695,
+      2727,
+      2736,
+      2812,
+      2820,
+      2883,
+      2919,
+      2948,
+      2957,
+      3036,
+      3064,
+      3122,
+      3175,
+      3201,
+      3206,
+      3219,
+      3239,
+      3292,
+      3297,
+      3323,
+      3326,
+      3353,
+      3383,
+      3396,
+      3427,
+      3528,
+      3573
+    ],
+    "stats_time_s": 17.33991241455078,
+    "block_influence": [
+      0.9647054672241211,
+      0.12990568578243256,
+      0.12106440961360931,
+      0.10243339836597443,
+      0.10224603861570358,
+      0.08784116804599762,
+      0.09490194916725159,
+      0.08497235178947449,
+      0.07236142456531525,
+      0.06112010031938553,
+      0.05802043527364731,
+      0.05565522611141205,
+      0.039876002818346024,
+      0.04232819378376007,
+      0.03434603661298752,
+      0.03323987126350403,
+      0.03334299474954605,
+      0.04218318685889244,
+      0.04755394160747528,
+      0.06443557888269424,
+      0.05382578819990158,
+      0.0652134045958519,
+      0.051774028688669205,
+      0.0451667346060276,
+      0.0371340848505497,
+      0.037151582539081573,
+      0.0375385507941246,
+      0.2463395744562149
+    ]
+  },
+  "development": {
+    "n_seq": 32,
+    "c4_train_rows": [
+      3581,
+      3590,
+      3687,
+      3794,
+      3809,
+      3821,
+      3936,
+      3994,
+      4081,
+      4175,
+      4190,
+      4225,
+      4235,
+      4248,
+      4257,
+      4298,
+      4400,
+      4460,
+      4466,
+      4502,
+      4511,
+      4517,
+      4604,
+      4622,
+      4629,
+      4656,
+      4658,
+      4665,
+      4666,
+      4676,
+      4703,
+      4722
+    ]
+  },
+  "eval": {
+    "wikitext2_windows": 437,
+    "wikitext2_scored": 50000,
+    "c4_windows": 177,
+    "c4_scored": 50000,
+    "hellaswag_n": 2000,
+    "hellaswag_diag_n": 512,
+    "hellaswag_format": "lm-eval-harness hellaswag v1.0: context = preprocess(activity_label + ': ' + ctx_a + ' ' + ctx_b.capitalize()), continuation = ' ' + preprocess(ending); acc_norm divides by len(ending) chars",
+    "hellaswag_first_items": [
+      {
+        "order": 0,
+        "query": "Clean and jerk: A lady walks to a barbell. She bends down and grabs the pole. The lady",
+        "choices": [
+          "swings and lands in her arms.",
+          "pulls the barbell forward.",
+          "pulls a rope attached to the barbell.",
+          "stands and lifts the weight over her head."
+        ],
+        "gold": 3
+      },
+      {
+        "order": 1,
+        "query": "Sumo: A cartoon animation video is shown with people wandering around and rockets being shot. Two men",
+        "choices": [
+          "fight robots of evil and ends with a to be continued.",
+          "are then shown in closeups shooting a shot put.",
+          "push a child in a speedboat in the water.",
+          "look in the cameraman's eye and smile."
+        ],
+        "gold": 0
+      },
+      {
+        "order": 2,
+        "query": "Sharpening knives: The stone particles stick to the wet piece of wood. He then takes the knife and sharpens it against the wood piece. He",
+        "choices": [
+          "then cuts off the excess hair of the wood.",
+          "scrapes the wood with a broom in the cutting tool used in sharpening the instrument.",
+          "writes on the board again.",
+          "then notices a little black and green poisonous frog sitting next to him."
+        ],
+        "gold": 3
+      }
+    ]
+  },
+  "quantizer": {
+    "group": 128,
+    "scheme": "asymmetric uniform, round-to-nearest, no clipping search",
+    "scale": "(max-min)/(2^b-1) stored FP16",
+    "zero_point": "round(-min/s) clipped to [0,2^b-1], stored uint8",
+    "packing": "row-major bit-packed codes, byte-aligned per matrix; no padding needed (d_in in {1536, 8960} divisible by 128)"
+  },
+  "awq_grid": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+  ],
+  "p3_candidates": [
+    [
+      "owl",
+      {
+        "M": 5,
+        "lam": 0.04
+      }
+    ],
+    [
+      "owl",
+      {
+        "M": 5,
+        "lam": 0.08
+      }
+    ],
+    [
+      "owl",
+      {
+        "M": 5,
+        "lam": 0.12
+      }
+    ],
+    [
+      "owl",
+      {
+        "M": 7,
+        "lam": 0.04
+      }
+    ],
+    [
+      "owl",
+      {
+        "M": 7,
+        "lam": 0.08
+      }
+    ],
+    [
+      "owl",
+      {
+        "M": 7,
+        "lam": 0.12
+      }
+    ],
+    [
+      "err",
+      {
+        "lam": 0.05
+      }
+    ],
+    [
+      "err",
+      {
+        "lam": 0.1
+      }
+    ],
+    [
+      "err",
+      {
+        "lam": 0.15
+      }
+    ]
+  ],
+  "q3_candidates": [
+    "abs",
+    "rel"
+  ],
+  "smoke": false
+}

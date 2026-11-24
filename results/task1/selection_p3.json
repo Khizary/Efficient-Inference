@@ -1,0 +1,280 @@
+{
+  "S50": {
+    "candidates": [
+      {
+        "family": "owl",
+        "hp": {
+          "M": 5,
+          "lam": 0.04
+        },
+        "dev_ppl": 16.843545338947866,
+        "dev_nll": 2.82396751747206,
+        "calib_mean_rel_err_32seq": 0.0247812852545144,
+        "sparsity_min": 0.4422520955403646,
+        "sparsity_max": 0.5222524007161459,
+        "pruned": 655097856,
+        "target_pruned": 655097856,
+        "time_s": 16.62868881225586
+      },
+      {
+        "family": "owl",
+        "hp": {
+          "M": 5,
+          "lam": 0.08
+        },
+        "dev_ppl": 16.78579772266539,
+        "dev_nll": 2.820533155228527,
+        "calib_mean_rel_err_32seq": 0.0254044176590248,
+        "sparsity_min": 0.38450368245442706,
+        "sparsity_max": 0.5445048014322916,
+        "pruned": 655097856,
+        "target_pruned": 655097856,
+        "time_s": 17.06751537322998
+      },
+      {
+        "family": "owl",
+        "hp": {
+          "M": 5,
+          "lam": 0.12
+        },
+        "dev_ppl": 16.93066504597467,
+        "dev_nll": 2.8291264774748024,
+        "calib_mean_rel_err_32seq": 0.02620355853507787,
+        "sparsity_min": 0.32675635928199404,
+        "sparsity_max": 0.5667572021484375,
+        "pruned": 655097856,
+        "target_pruned": 655097856,
+        "time_s": 17.63285255432129
+      },
+      {
+        "family": "owl",
+        "hp": {
+          "M": 7,
+          "lam": 0.04
+        },
+        "dev_ppl": 16.767407101627068,
+        "dev_nll": 2.819436948593349,
+        "calib_mean_rel_err_32seq": 0.024896169596604047,
+        "sparsity_min": 0.44313812255859375,
+        "sparsity_max": 0.5231399536132812,
+        "pruned": 655097856,
+        "target_pruned": 655097856,
+        "time_s": 17.200092792510986
+      },
+      {
+        "family": "owl",
+        "hp": {
+          "M": 7,
+          "lam": 0.08
+        },
+        "dev_ppl": 16.697226835705468,
+        "dev_nll": 2.8152426478914085,
+        "calib_mean_rel_err_32seq": 0.025651020616371038,
+        "sparsity_min": 0.3862762451171875,
+        "sparsity_max": 0.5462773640950521,
+        "pruned": 655097856,
+        "target_pruned": 655097856,
+        "time_s": 17.068537712097168
+      },
+      {
+        "family": "owl",
+        "hp": {
+          "M": 7,
+          "lam": 0.12
+        },
+        "dev_ppl": 16.84395060312639,
+        "dev_nll": 2.8239915776859292,
+        "calib_mean_rel_err_32seq": 0.026596125927504117,
+        "sparsity_min": 0.3294159662155878,
+        "sparsity_max": 0.5694160461425781,
+        "pruned": 655097856,
+        "target_pruned": 655097856,
+        "time_s": 17.20680570602417
+      },
+      {
+        "family": "err",
+        "hp": {
+          "lam": 0.05
+        },
+        "dev_ppl": 17.59570729112156,
+        "dev_nll": 2.8676549683811614,
+        "calib_mean_rel_err_32seq": 0.022927522885090524,
+        "sparsity_min": 0.4605662027994792,
+        "sparsity_max": 0.5605672200520834,
+        "pruned": 655097856,
+        "target_pruned": 655097856,
+        "time_s": 17.328562259674072
+      },
+      {
+        "family": "err",
+        "hp": {
+          "lam": 0.1
+        },
+        "dev_ppl": 18.590433798958173,
+        "dev_nll": 2.922647136531464,
+        "calib_mean_rel_err_32seq": 0.02196435077014708,
+        "sparsity_min": 0.4211324055989583,
+        "sparsity_max": 0.6211318969726562,
+        "pruned": 655097856,
+        "target_pruned": 655097856,
+        "time_s": 17.24108362197876
+      },
+      {
+        "family": "err",
+        "hp": {
+          "lam": 0.15
+        },
+        "dev_ppl": 20.675924447366725,
+        "dev_nll": 3.0289699532047876,
+        "calib_mean_rel_err_32seq": 0.021459088639732303,
+        "sparsity_min": 0.3816986083984375,
+        "sparsity_max": 0.6816991170247396,
+        "pruned": 655097856,
+        "target_pruned": 655097856,
+        "time_s": 17.17657232284546
+      }
+    ],
+    "chosen": 4,
+    "rule": "lowest C4-development perplexity (32 x 512 tokens)",
+    "p2_uniform_dev_ppl": 17.070403141434802
+  },
+  "S75": {
+    "candidates": [
+      {
+        "family": "owl",
+        "hp": {
+          "M": 5,
+          "lam": 0.04
+        },
+        "dev_ppl": 2646.221114741165,
+        "dev_nll": 7.8808879068453015,
+        "calib_mean_rel_err_32seq": 0.10318098784961993,
+        "sparsity_min": 0.6922520955403646,
+        "sparsity_max": 0.7722524007161459,
+        "pruned": 982646784,
+        "target_pruned": 982646784,
+        "time_s": 16.629638195037842
+      },
+      {
+        "family": "owl",
+        "hp": {
+          "M": 5,
+          "lam": 0.08
+        },
+        "dev_ppl": 501.0471164352645,
+        "dev_nll": 6.216700141443899,
+        "calib_mean_rel_err_32seq": 0.10510226967108256,
+        "sparsity_min": 0.6345036824544271,
+        "sparsity_max": 0.7945048014322916,
+        "pruned": 982646784,
+        "target_pruned": 982646784,
+        "time_s": 16.68136692047119
+      },
+      {
+        "family": "owl",
+        "hp": {
+          "M": 5,
+          "lam": 0.12
+        },
+        "dev_ppl": 243.7560484781915,
+        "dev_nll": 5.496167923839591,
+        "calib_mean_rel_err_32seq": 0.10766542995678645,
+        "sparsity_min": 0.5767563592819941,
+        "sparsity_max": 0.8167572021484375,
+        "pruned": 982646784,
+        "target_pruned": 982646784,
+        "time_s": 16.66925072669983
+      },
+      {
+        "family": "owl",
+        "hp": {
+          "M": 7,
+          "lam": 0.04
+        },
+        "dev_ppl": 2440.893995162056,
+        "dev_nll": 7.800119642642146,
+        "calib_mean_rel_err_32seq": 0.10356843663655065,
+        "sparsity_min": 0.6931381225585938,
+        "sparsity_max": 0.7731399536132812,
+        "pruned": 982646784,
+        "target_pruned": 982646784,
+        "time_s": 16.762824058532715
+      },
+      {
+        "family": "owl",
+        "hp": {
+          "M": 7,
+          "lam": 0.08
+        },
+        "dev_ppl": 572.0372213479058,
+        "dev_nll": 6.349204061549237,
+        "calib_mean_rel_err_32seq": 0.10594302243836924,
+        "sparsity_min": 0.6362762451171875,
+        "sparsity_max": 0.7962773640950521,
+        "pruned": 982646784,
+        "target_pruned": 982646784,
+        "time_s": 16.73033881187439
+      },
+      {
+        "family": "owl",
+        "hp": {
+          "M": 7,
+          "lam": 0.12
+        },
+        "dev_ppl": 227.77569004099306,
+        "dev_nll": 5.42836132908054,
+        "calib_mean_rel_err_32seq": 0.10900344115061346,
+        "sparsity_min": 0.5794159662155878,
+        "sparsity_max": 0.8194160461425781,
+        "pruned": 982646784,
+        "target_pruned": 982646784,
+        "time_s": 16.74385666847229
+      },
+      {
+        "family": "err",
+        "hp": {
+          "lam": 0.05
+        },
+        "dev_ppl": 6634.196897599724,
+        "dev_nll": 8.799992899138866,
+        "calib_mean_rel_err_32seq": 0.09759261953206534,
+        "sparsity_min": 0.7101283603244357,
+        "sparsity_max": 0.8101272583007812,
+        "pruned": 982646784,
+        "target_pruned": 982646784,
+        "time_s": 16.727174043655396
+      },
+      {
+        "family": "err",
+        "hp": {
+          "lam": 0.1
+        },
+        "dev_ppl": 25803.6978585181,
+        "dev_nll": 10.158273088488793,
+        "calib_mean_rel_err_32seq": 0.09533081849628575,
+        "sparsity_min": 0.6714062160915799,
+        "sparsity_max": 0.8500010172526041,
+        "pruned": 982646784,
+        "target_pruned": 982646784,
+        "time_s": 16.651567935943604
+      },
+      {
+        "family": "err",
+        "hp": {
+          "lam": 0.15
+        },
+        "dev_ppl": 64067.109933736174,
+        "dev_nll": 11.06768640566712,
+        "calib_mean_rel_err_32seq": 0.09586276643257388,
+        "sparsity_min": 0.6392703586154513,
+        "sparsity_max": 0.8500010172526041,
+        "pruned": 982646784,
+        "target_pruned": 982646784,
+        "time_s": 16.748080253601074
+      }
+    ],
+    "chosen": 5,
+    "rule": "lowest C4-development perplexity (32 x 512 tokens)",
+    "p2_uniform_dev_ppl": 30091.812962814296
+  }
+}

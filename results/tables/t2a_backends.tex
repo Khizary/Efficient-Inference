@@ -1,0 +1,18 @@
+\toprule
+impl & dtype & ok\_L & failures & message \\
+\midrule
+dense & float32 & 256-8192 & - & -- \\
+tiled & float32 & 256-8192 & - & -- \\
+sdpa\_default & float32 & 256-8192 & - & -- \\
+sdpa\_efficient & float32 & 256-8192 & - & -- \\
+sdpa\_math & float32 & 256-8192 & - & -- \\
+sdpa\_flash & float32 & none & unsupported@1024; unsupported@2048; unsupported@256 & No available kernel. Aborting execution. \\
+sdpa\_cudnn & float32 & none & unsupported@1024; unsupported@2048; unsupported@256 & No available kernel. Aborting execution. \\
+dense & float16 & 256-8192 & - & -- \\
+tiled & float16 & 256-8192 & - & -- \\
+sdpa\_default & float16 & 256-8192 & - & -- \\
+sdpa\_efficient & float16 & 256-8192 & - & -- \\
+sdpa\_math & float16 & 256-8192 & - & -- \\
+sdpa\_flash & float16 & none & unsupported@1024; unsupported@2048; unsupported@256 & No available kernel. Aborting execution. \\
+sdpa\_cudnn & float16 & none & unsupported@1024; unsupported@2048; unsupported@256 & No available kernel. Aborting execution. \\
+\bottomrule

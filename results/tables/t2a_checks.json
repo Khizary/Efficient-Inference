@@ -1,0 +1,848 @@
+{
+  "default_dispatch": [
+    [
+      "float16",
+      "efficient"
+    ],
+    [
+      "float32",
+      "efficient"
+    ]
+  ],
+  "checks": {
+    "tile_sweep": [
+      {
+        "dtype": "float32",
+        "L": 256,
+        "block_q": 32,
+        "block_k": 32,
+        "max_abs_vs_dense_fp32": 4.76837158203125e-07,
+        "tile_scores_elems": 8192,
+        "dense_scores_elems": 524288
+      },
+      {
+        "dtype": "float32",
+        "L": 256,
+        "block_q": 64,
+        "block_k": 128,
+        "max_abs_vs_dense_fp32": 5.960464477539062e-07,
+        "tile_scores_elems": 65536,
+        "dense_scores_elems": 524288
+      },
+      {
+        "dtype": "float32",
+        "L": 256,
+        "block_q": 128,
+        "block_k": 64,
+        "max_abs_vs_dense_fp32": 5.960464477539062e-07,
+        "tile_scores_elems": 65536,
+        "dense_scores_elems": 524288
+      },
+      {
+        "dtype": "float32",
+        "L": 256,
+        "block_q": 128,
+        "block_k": 128,
+        "max_abs_vs_dense_fp32": 5.960464477539062e-07,
+        "tile_scores_elems": 131072,
+        "dense_scores_elems": 524288
+      },
+      {
+        "dtype": "float32",
+        "L": 256,
+        "block_q": 256,
+        "block_k": 256,
+        "max_abs_vs_dense_fp32": 5.960464477539062e-07,
+        "tile_scores_elems": 524288,
+        "dense_scores_elems": 524288
+      },
+      {
+        "dtype": "float32",
+        "L": 1000,
+        "block_q": 32,
+        "block_k": 32,
+        "max_abs_vs_dense_fp32": 4.470348358154297e-07,
+        "tile_scores_elems": 8192,
+        "dense_scores_elems": 8000000
+      },
+      {
+        "dtype": "float32",
+        "L": 1000,
+        "block_q": 64,
+        "block_k": 128,
+        "max_abs_vs_dense_fp32": 5.662441253662109e-07,
+        "tile_scores_elems": 65536,
+        "dense_scores_elems": 8000000
+      },
+      {
+        "dtype": "float32",
+        "L": 1000,
+        "block_q": 128,
+        "block_k": 64,
+        "max_abs_vs_dense_fp32": 5.364418029785156e-07,
+        "tile_scores_elems": 65536,
+        "dense_scores_elems": 8000000
+      },
+      {
+        "dtype": "float32",
+        "L": 1000,
+        "block_q": 128,
+        "block_k": 128,
+        "max_abs_vs_dense_fp32": 5.662441253662109e-07,
+        "tile_scores_elems": 131072,
+        "dense_scores_elems": 8000000
+      },
+      {
+        "dtype": "float32",
+        "L": 1000,
+        "block_q": 256,
+        "block_k": 256,
+        "max_abs_vs_dense_fp32": 5.960464477539062e-07,
+        "tile_scores_elems": 524288,
+        "dense_scores_elems": 8000000
+      },
+      {
+        "dtype": "float16",
+        "L": 256,
+        "block_q": 32,
+        "block_k": 32,
+        "max_abs_vs_dense_fp32": 0.0009679794311523438,
+        "tile_scores_elems": 8192,
+        "dense_scores_elems": 524288
+      },
+      {
+        "dtype": "float16",
+        "L": 256,
+        "block_q": 64,
+        "block_k": 128,
+        "max_abs_vs_dense_fp32": 0.0009679794311523438,
+        "tile_scores_elems": 65536,
+        "dense_scores_elems": 524288
+      },
+      {
+        "dtype": "float16",
+        "L": 256,
+        "block_q": 128,
+        "block_k": 64,
+        "max_abs_vs_dense_fp32": 0.0009679794311523438,
+        "tile_scores_elems": 65536,
+        "dense_scores_elems": 524288
+      },
+      {
+        "dtype": "float16",
+        "L": 256,
+        "block_q": 128,
+        "block_k": 128,
+        "max_abs_vs_dense_fp32": 0.0009679794311523438,
+        "tile_scores_elems": 131072,
+        "dense_scores_elems": 524288
+      },
+      {
+        "dtype": "float16",
+        "L": 256,
+        "block_q": 256,
+        "block_k": 256,
+        "max_abs_vs_dense_fp32": 0.0009679794311523438,
+        "tile_scores_elems": 524288,
+        "dense_scores_elems": 524288
+      },
+      {
+        "dtype": "float16",
+        "L": 1000,
+        "block_q": 32,
+        "block_k": 32,
+        "max_abs_vs_dense_fp32": 0.0008847713470458984,
+        "tile_scores_elems": 8192,
+        "dense_scores_elems": 8000000
+      },
+      {
+        "dtype": "float16",
+        "L": 1000,
+        "block_q": 64,
+        "block_k": 128,
+        "max_abs_vs_dense_fp32": 0.0008847713470458984,
+        "tile_scores_elems": 65536,
+        "dense_scores_elems": 8000000
+      },
+      {
+        "dtype": "float16",
+        "L": 1000,
+        "block_q": 128,
+        "block_k": 64,
+        "max_abs_vs_dense_fp32": 0.0008847713470458984,
+        "tile_scores_elems": 65536,
+        "dense_scores_elems": 8000000
+      },
+      {
+        "dtype": "float16",
+        "L": 1000,
+        "block_q": 128,
+        "block_k": 128,
+        "max_abs_vs_dense_fp32": 0.0008847713470458984,
+        "tile_scores_elems": 131072,
+        "dense_scores_elems": 8000000
+      },
+      {
+        "dtype": "float16",
+        "L": 1000,
+        "block_q": 256,
+        "block_k": 256,
+        "max_abs_vs_dense_fp32": 0.0008847713470458984,
+        "tile_scores_elems": 524288,
+        "dense_scores_elems": 8000000
+      }
+    ],
+    "causality": [
+      {
+        "impl": "dense",
+        "dtype": "float32",
+        "L": 256,
+        "max_change_at_or_before_i0": 0.0
+      },
+      {
+        "impl": "tiled",
+        "dtype": "float32",
+        "L": 256,
+        "max_change_at_or_before_i0": 0.0
+      },
+      {
+        "impl": "sdpa_default",
+        "dtype": "float32",
+        "L": 256,
+        "max_change_at_or_before_i0": 0.0
+      },
+      {
+        "impl": "sdpa_flash",
+        "dtype": "float32",
+        "L": 256,
+        "status": "unsupported",
+        "message": "No available kernel. Aborting execution."
+      },
+      {
+        "impl": "sdpa_efficient",
+        "dtype": "float32",
+        "L": 256,
+        "max_change_at_or_before_i0": 0.0
+      },
+      {
+        "impl": "sdpa_math",
+        "dtype": "float32",
+        "L": 256,
+        "max_change_at_or_before_i0": 0.0
+      },
+      {
+        "impl": "sdpa_cudnn",
+        "dtype": "float32",
+        "L": 256,
+        "status": "unsupported",
+        "message": "No available kernel. Aborting execution."
+      },
+      {
+        "impl": "dense",
+        "dtype": "float32",
+        "L": 1000,
+        "max_change_at_or_before_i0": 0.0
+      },
+      {
+        "impl": "tiled",
+        "dtype": "float32",
+        "L": 1000,
+        "max_change_at_or_before_i0": 0.0
+      },
+      {
+        "impl": "sdpa_default",
+        "dtype": "float32",
+        "L": 1000,
+        "max_change_at_or_before_i0": 0.0
+      },
+      {
+        "impl": "sdpa_flash",
+        "dtype": "float32",
+        "L": 1000,
+        "status": "unsupported",
+        "message": "No available kernel. Aborting execution."
+      },
+      {
+        "impl": "sdpa_efficient",
+        "dtype": "float32",
+        "L": 1000,
+        "max_change_at_or_before_i0": 0.0
+      },
+      {
+        "impl": "sdpa_math",
+        "dtype": "float32",
+        "L": 1000,
+        "max_change_at_or_before_i0": 0.0
+      },
+      {
+        "impl": "sdpa_cudnn",
+        "dtype": "float32",
+        "L": 1000,
+        "status": "unsupported",
+        "message": "No available kernel. Aborting execution."
+      },
+      {
+        "impl": "dense",
+        "dtype": "float16",
+        "L": 256,
+        "max_change_at_or_before_i0": 0.0
+      },
+      {
+        "impl": "tiled",
+        "dtype": "float16",
+        "L": 256,
+        "max_change_at_or_before_i0": 0.0
+      },
+      {
+        "impl": "sdpa_default",
+        "dtype": "float16",
+        "L": 256,
+        "max_change_at_or_before_i0": 0.0
+      },
+      {
+        "impl": "sdpa_flash",
+        "dtype": "float16",
+        "L": 256,
+        "status": "unsupported",
+        "message": "No available kernel. Aborting execution."
+      },
+      {
+        "impl": "sdpa_efficient",
+        "dtype": "float16",
+        "L": 256,
+        "max_change_at_or_before_i0": 0.0
+      },
+      {
+        "impl": "sdpa_math",
+        "dtype": "float16",
+        "L": 256,
+        "max_change_at_or_before_i0": 0.0
+      },
+      {
+        "impl": "sdpa_cudnn",
+        "dtype": "float16",
+        "L": 256,
+        "status": "unsupported",
+        "message": "No available kernel. Aborting execution."
+      },
+      {
+        "impl": "dense",
+        "dtype": "float16",
+        "L": 1000,
+        "max_change_at_or_before_i0": 0.0
+      },
+      {
+        "impl": "tiled",
+        "dtype": "float16",
+        "L": 1000,
+        "max_change_at_or_before_i0": 0.0
+      },
+      {
+        "impl": "sdpa_default",
+        "dtype": "float16",
+        "L": 1000,
+        "max_change_at_or_before_i0": 0.0
+      },
+      {
+        "impl": "sdpa_flash",
+        "dtype": "float16",
+        "L": 1000,
+        "status": "unsupported",
+        "message": "No available kernel. Aborting execution."
+      },
+      {
+        "impl": "sdpa_efficient",
+        "dtype": "float16",
+        "L": 1000,
+        "max_change_at_or_before_i0": 0.0
+      },
+      {
+        "impl": "sdpa_math",
+        "dtype": "float16",
+        "L": 1000,
+        "max_change_at_or_before_i0": 0.0
+      },
+      {
+        "impl": "sdpa_cudnn",
+        "dtype": "float16",
+        "L": 1000,
+        "status": "unsupported",
+        "message": "No available kernel. Aborting execution."
+      }
+    ],
+    "edge": [
+      {
+        "case": "scores x1",
+        "impl": "dense",
+        "dtype": "float32",
+        "finite": true,
+        "max_abs_vs_fp32": 0.0
+      },
+      {
+        "case": "scores x1",
+        "impl": "tiled",
+        "dtype": "float32",
+        "finite": true,
+        "max_abs_vs_fp32": 7.152557373046875e-07
+      },
+      {
+        "case": "scores x1",
+        "impl": "sdpa_default",
+        "dtype": "float32",
+        "finite": true,
+        "max_abs_vs_fp32": 6.556510925292969e-07
+      },
+      {
+        "case": "scores x1",
+        "impl": "sdpa_flash",
+        "dtype": "float32",
+        "status": "unsupported",
+        "message": "No available kernel. Aborting execution."
+      },
+      {
+        "case": "scores x1",
+        "impl": "sdpa_efficient",
+        "dtype": "float32",
+        "finite": true,
+        "max_abs_vs_fp32": 6.556510925292969e-07
+      },
+      {
+        "case": "scores x1",
+        "impl": "sdpa_math",
+        "dtype": "float32",
+        "finite": true,
+        "max_abs_vs_fp32": 5.960464477539062e-07
+      },
+      {
+        "case": "scores x1",
+        "impl": "sdpa_cudnn",
+        "dtype": "float32",
+        "status": "unsupported",
+        "message": "No available kernel. Aborting execution."
+      },
+      {
+        "case": "scores x100",
+        "impl": "dense",
+        "dtype": "float32",
+        "finite": true,
+        "max_abs_vs_fp32": 0.0
+      },
+      {
+        "case": "scores x100",
+        "impl": "tiled",
+        "dtype": "float32",
+        "finite": true,
+        "max_abs_vs_fp32": 4.76837158203125e-07
+      },
+      {
+        "case": "scores x100",
+        "impl": "sdpa_default",
+        "dtype": "float32",
+        "finite": true,
+        "max_abs_vs_fp32": 1.5735626220703125e-05
+      },
+      {
+        "case": "scores x100",
+        "impl": "sdpa_flash",
+        "dtype": "float32",
+        "status": "unsupported",
+        "message": "No available kernel. Aborting execution."
+      },
+      {
+        "case": "scores x100",
+        "impl": "sdpa_efficient",
+        "dtype": "float32",
+        "finite": true,
+        "max_abs_vs_fp32": 1.5735626220703125e-05
+      },
+      {
+        "case": "scores x100",
+        "impl": "sdpa_math",
+        "dtype": "float32",
+        "finite": true,
+        "max_abs_vs_fp32": 6.427615880966187e-05
+      },
+      {
+        "case": "scores x100",
+        "impl": "sdpa_cudnn",
+        "dtype": "float32",
+        "status": "unsupported",
+        "message": "No available kernel. Aborting execution."
+      },
+      {
+        "case": "scores x900",
+        "impl": "dense",
+        "dtype": "float32",
+        "finite": true,
+        "max_abs_vs_fp32": 0.0
+      },
+      {
+        "case": "scores x900",
+        "impl": "tiled",
+        "dtype": "float32",
+        "finite": true,
+        "max_abs_vs_fp32": 4.76837158203125e-07
+      },
+      {
+        "case": "scores x900",
+        "impl": "sdpa_default",
+        "dtype": "float32",
+        "finite": true,
+        "max_abs_vs_fp32": 0.0001262947916984558
+      },
+      {
+        "case": "scores x900",
+        "impl": "sdpa_flash",
+        "dtype": "float32",
+        "status": "unsupported",
+        "message": "No available kernel. Aborting execution."
+      },
+      {
+        "case": "scores x900",
+        "impl": "sdpa_efficient",
+        "dtype": "float32",
+        "finite": true,
+        "max_abs_vs_fp32": 0.0001262947916984558
+      },
+      {
+        "case": "scores x900",
+        "impl": "sdpa_math",
+        "dtype": "float32",
+        "finite": true,
+        "max_abs_vs_fp32": 0.00041653215885162354
+      },
+      {
+        "case": "scores x900",
+        "impl": "sdpa_cudnn",
+        "dtype": "float32",
+        "status": "unsupported",
+        "message": "No available kernel. Aborting execution."
+      },
+      {
+        "case": "scores x10000",
+        "impl": "dense",
+        "dtype": "float32",
+        "finite": true,
+        "max_abs_vs_fp32": 0.0
+      },
+      {
+        "case": "scores x10000",
+        "impl": "tiled",
+        "dtype": "float32",
+        "finite": true,
+        "max_abs_vs_fp32": 2.384185791015625e-07
+      },
+      {
+        "case": "scores x10000",
+        "impl": "sdpa_default",
+        "dtype": "float32",
+        "finite": true,
+        "max_abs_vs_fp32": 0.00033485889434814453
+      },
+      {
+        "case": "scores x10000",
+        "impl": "sdpa_flash",
+        "dtype": "float32",
+        "status": "unsupported",
+        "message": "No available kernel. Aborting execution."
+      },
+      {
+        "case": "scores x10000",
+        "impl": "sdpa_efficient",
+        "dtype": "float32",
+        "finite": true,
+        "max_abs_vs_fp32": 0.00033485889434814453
+      },
+      {
+        "case": "scores x10000",
+        "impl": "sdpa_math",
+        "dtype": "float32",
+        "finite": true,
+        "max_abs_vs_fp32": 0.0009052753448486328
+      },
+      {
+        "case": "scores x10000",
+        "impl": "sdpa_cudnn",
+        "dtype": "float32",
+        "status": "unsupported",
+        "message": "No available kernel. Aborting execution."
+      },
+      {
+        "case": "all-masked rows 0-3",
+        "impl": "dense",
+        "dtype": "float32",
+        "masked_rows_finite": true,
+        "masked_rows_abs_max": 0.0,
+        "other_rows_finite": true
+      },
+      {
+        "case": "all-masked rows 0-3",
+        "impl": "tiled",
+        "dtype": "float32",
+        "masked_rows_finite": true,
+        "masked_rows_abs_max": 0.0,
+        "other_rows_finite": true
+      },
+      {
+        "case": "all-masked rows 0-3",
+        "impl": "sdpa_default",
+        "dtype": "float32",
+        "masked_rows_finite": true,
+        "masked_rows_abs_max": 0.0,
+        "other_rows_finite": true
+      },
+      {
+        "case": "all-masked rows 0-3",
+        "impl": "sdpa_math",
+        "dtype": "float32",
+        "masked_rows_finite": true,
+        "masked_rows_abs_max": 0.0,
+        "other_rows_finite": true
+      },
+      {
+        "case": "all-masked rows 0-3",
+        "impl": "sdpa_efficient",
+        "dtype": "float32",
+        "masked_rows_finite": true,
+        "masked_rows_abs_max": 0.0,
+        "other_rows_finite": true
+      },
+      {
+        "case": "scores x1",
+        "impl": "dense",
+        "dtype": "float16",
+        "finite": true,
+        "max_abs_vs_fp32": 0.0013355016708374023
+      },
+      {
+        "case": "scores x1",
+        "impl": "tiled",
+        "dtype": "float16",
+        "finite": true,
+        "max_abs_vs_fp32": 0.0009434223175048828
+      },
+      {
+        "case": "scores x1",
+        "impl": "sdpa_default",
+        "dtype": "float16",
+        "finite": true,
+        "max_abs_vs_fp32": 0.0009434223175048828
+      },
+      {
+        "case": "scores x1",
+        "impl": "sdpa_flash",
+        "dtype": "float16",
+        "status": "unsupported",
+        "message": "No available kernel. Aborting execution."
+      },
+      {
+        "case": "scores x1",
+        "impl": "sdpa_efficient",
+        "dtype": "float16",
+        "finite": true,
+        "max_abs_vs_fp32": 0.0009434223175048828
+      },
+      {
+        "case": "scores x1",
+        "impl": "sdpa_math",
+        "dtype": "float16",
+        "finite": true,
+        "max_abs_vs_fp32": 0.0009434223175048828
+      },
+      {
+        "case": "scores x1",
+        "impl": "sdpa_cudnn",
+        "dtype": "float16",
+        "status": "unsupported",
+        "message": "No available kernel. Aborting execution."
+      },
+      {
+        "case": "scores x100",
+        "impl": "dense",
+        "dtype": "float16",
+        "finite": true,
+        "max_abs_vs_fp32": 0.263876736164093
+      },
+      {
+        "case": "scores x100",
+        "impl": "tiled",
+        "dtype": "float16",
+        "finite": true,
+        "max_abs_vs_fp32": 0.09150409698486328
+      },
+      {
+        "case": "scores x100",
+        "impl": "sdpa_default",
+        "dtype": "float16",
+        "finite": true,
+        "max_abs_vs_fp32": 0.09150409698486328
+      },
+      {
+        "case": "scores x100",
+        "impl": "sdpa_flash",
+        "dtype": "float16",
+        "status": "unsupported",
+        "message": "No available kernel. Aborting execution."
+      },
+      {
+        "case": "scores x100",
+        "impl": "sdpa_efficient",
+        "dtype": "float16",
+        "finite": true,
+        "max_abs_vs_fp32": 0.09150409698486328
+      },
+      {
+        "case": "scores x100",
+        "impl": "sdpa_math",
+        "dtype": "float16",
+        "finite": true,
+        "max_abs_vs_fp32": 0.09150409698486328
+      },
+      {
+        "case": "scores x100",
+        "impl": "sdpa_cudnn",
+        "dtype": "float16",
+        "status": "unsupported",
+        "message": "No available kernel. Aborting execution."
+      },
+      {
+        "case": "scores x900",
+        "impl": "dense",
+        "dtype": "float16",
+        "finite": true,
+        "max_abs_vs_fp32": 1.3268474340438843
+      },
+      {
+        "case": "scores x900",
+        "impl": "tiled",
+        "dtype": "float16",
+        "finite": true,
+        "max_abs_vs_fp32": 0.4522441327571869
+      },
+      {
+        "case": "scores x900",
+        "impl": "sdpa_default",
+        "dtype": "float16",
+        "finite": true,
+        "max_abs_vs_fp32": 0.4521830976009369
+      },
+      {
+        "case": "scores x900",
+        "impl": "sdpa_flash",
+        "dtype": "float16",
+        "status": "unsupported",
+        "message": "No available kernel. Aborting execution."
+      },
+      {
+        "case": "scores x900",
+        "impl": "sdpa_efficient",
+        "dtype": "float16",
+        "finite": true,
+        "max_abs_vs_fp32": 0.4521830976009369
+      },
+      {
+        "case": "scores x900",
+        "impl": "sdpa_math",
+        "dtype": "float16",
+        "finite": true,
+        "max_abs_vs_fp32": 0.4524272382259369
+      },
+      {
+        "case": "scores x900",
+        "impl": "sdpa_cudnn",
+        "dtype": "float16",
+        "status": "unsupported",
+        "message": "No available kernel. Aborting execution."
+      },
+      {
+        "case": "scores x10000",
+        "impl": "dense",
+        "dtype": "float16",
+        "finite": false,
+        "max_abs_vs_fp32": 1000000000.0
+      },
+      {
+        "case": "scores x10000",
+        "impl": "tiled",
+        "dtype": "float16",
+        "finite": true,
+        "max_abs_vs_fp32": 2.3358561992645264
+      },
+      {
+        "case": "scores x10000",
+        "impl": "sdpa_default",
+        "dtype": "float16",
+        "finite": true,
+        "max_abs_vs_fp32": 2.3358561992645264
+      },
+      {
+        "case": "scores x10000",
+        "impl": "sdpa_flash",
+        "dtype": "float16",
+        "status": "unsupported",
+        "message": "No available kernel. Aborting execution."
+      },
+      {
+        "case": "scores x10000",
+        "impl": "sdpa_efficient",
+        "dtype": "float16",
+        "finite": true,
+        "max_abs_vs_fp32": 2.3358561992645264
+      },
+      {
+        "case": "scores x10000",
+        "impl": "sdpa_math",
+        "dtype": "float16",
+        "finite": true,
+        "max_abs_vs_fp32": 2.3358561992645264
+      },
+      {
+        "case": "scores x10000",
+        "impl": "sdpa_cudnn",
+        "dtype": "float16",
+        "status": "unsupported",
+        "message": "No available kernel. Aborting execution."
+      },
+      {
+        "case": "all-masked rows 0-3",
+        "impl": "dense",
+        "dtype": "float16",
+        "masked_rows_finite": true,
+        "masked_rows_abs_max": 0.0,
+        "other_rows_finite": true
+      },
+      {
+        "case": "all-masked rows 0-3",
+        "impl": "tiled",
+        "dtype": "float16",
+        "masked_rows_finite": true,
+        "masked_rows_abs_max": 0.0,
+        "other_rows_finite": true
+      },
+      {
+        "case": "all-masked rows 0-3",
+        "impl": "sdpa_default",
+        "dtype": "float16",
+        "masked_rows_finite": true,
+        "masked_rows_abs_max": 0.0,
+        "other_rows_finite": true
+      },
+      {
+        "case": "all-masked rows 0-3",
+        "impl": "sdpa_math",
+        "dtype": "float16",
+        "masked_rows_finite": true,
+        "masked_rows_abs_max": 0.0,
+        "other_rows_finite": true
+      },
+      {
+        "case": "all-masked rows 0-3",
+        "impl": "sdpa_efficient",
+        "dtype": "float16",
+        "masked_rows_finite": true,
+        "masked_rows_abs_max": 0.0,
+        "other_rows_finite": true
+      }
+    ]
+  }
+}

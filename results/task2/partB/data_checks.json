@@ -1,0 +1,127 @@
+{
+  "test_checked": 9216,
+  "test_regenerated_mismatches": 0,
+  "dev_checked": 2304,
+  "test_stats": {
+    "near_K4": {
+      "n": 1024,
+      "queries": 4096,
+      "dmin": 3,
+      "dmax": 63,
+      "bins": [
+        1818,
+        2278,
+        0,
+        0
+      ]
+    },
+    "far_K4": {
+      "n": 1024,
+      "queries": 4096,
+      "dmin": 128,
+      "dmax": 250,
+      "bins": [
+        0,
+        0,
+        0,
+        4096
+      ]
+    },
+    "mixed_K4": {
+      "n": 1024,
+      "queries": 4096,
+      "dmin": 3,
+      "dmax": 250,
+      "bins": [
+        453,
+        538,
+        1047,
+        2058
+      ]
+    },
+    "near_K8": {
+      "n": 1024,
+      "queries": 8192,
+      "dmin": 3,
+      "dmax": 63,
+      "bins": [
+        3304,
+        4888,
+        0,
+        0
+      ]
+    },
+    "far_K8": {
+      "n": 1024,
+      "queries": 8192,
+      "dmin": 128,
+      "dmax": 250,
+      "bins": [
+        0,
+        0,
+        0,
+        8192
+      ]
+    },
+    "mixed_K8": {
+      "n": 1024,
+      "queries": 8192,
+      "dmin": 3,
+      "dmax": 250,
+      "bins": [
+        758,
+        1089,
+        2243,
+        4102
+      ]
+    },
+    "near_K16": {
+      "n": 1024,
+      "queries": 16384,
+      "dmin": 3,
+      "dmax": 63,
+      "bins": [
+        4327,
+        12057,
+        0,
+        0
+      ]
+    },
+    "far_K16": {
+      "n": 1024,
+      "queries": 16384,
+      "dmin": 128,
+      "dmax": 250,
+      "bins": [
+        0,
+        0,
+        0,
+        16384
+      ]
+    },
+    "mixed_K16": {
+      "n": 1024,
+      "queries": 16384,
+      "dmin": 3,
+      "dmax": 250,
+      "bins": [
+        1055,
+        2352,
+        4743,
+        8234
+      ]
+    }
+  },
+  "far_distance_multiple_of_4_fraction": 0.25537109375,
+  "train_streams": {
+    "mixed_K4": 144000,
+    "near_K4": 144000,
+    "mixed_K8": 144000,
+    "near_K8": 144000,
+    "mixed_K16": 144000,
+    "near_K16": 144000
+  },
+  "train_index_rule": "(seed-6304)*4500*32 + i",
+  "gen_time_s": 1857.127171754837,
+  "check_time_s": 8.341357946395874
+}

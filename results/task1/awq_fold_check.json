@@ -1,0 +1,9 @@
+{
+  "max_abs_logit_diff": 0.2744140625,
+  "mean_abs_logit_diff": 0.004849407356232405,
+  "ref_logit_abs_mean": 2.7395291328430176,
+  "kl_ref_to_folded": 1.656476524658501e-05,
+  "top1_agreement": 0.99609375,
+  "n_tokens": 1024,
+  "note": "FP16 fold of RMSNorm/up_proj scales and W*s, no rounding; differences are FP16 rounding only"
+}

@@ -1,0 +1,619 @@
+{
+  "rule": "selection rule: the first 4 diagnostic-subset examples (order) on which FP16 is right and at least one of\n{Magnitude 50%, Wanda 50%, RTN INT3, AWQ INT3} flips, plus the first 2 examples where FP16 is wrong and some condition is right",
+  "cases": [
+    {
+      "order": 0,
+      "gold": 3,
+      "configs": {
+        "FP16": {
+          "pred_norm": 3,
+          "ll_per_char": [
+            -0.9859630979340652,
+            -0.5049736683185284,
+            -0.46890825838656036,
+            -0.3495224771045503
+          ]
+        },
+        "P1 Magnitude 50%": {
+          "pred_norm": 3,
+          "ll_per_char": [
+            -1.0722957479542699,
+            -0.9856959122877854,
+            -0.8062652381690772,
+            -0.7754880814325242
+          ]
+        },
+        "P2 Wanda 50%": {
+          "pred_norm": 2,
+          "ll_per_char": [
+            -0.8466960643899852,
+            -0.42681668354914737,
+            -0.40865877512339,
+            -0.4922595705304827
+          ]
+        },
+        "P3 Nonuniform 50%": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.842877486656452,
+            -0.42308374551626354,
+            -0.4457749547185125,
+            -0.4574234826224191
+          ]
+        },
+        "Wanda 2:4": {
+          "pred_norm": 2,
+          "ll_per_char": [
+            -0.9130865952064251,
+            -0.645571415240948,
+            -0.5870818060797613,
+            -0.698905036562965
+          ]
+        },
+        "Q1 RTN INT3": {
+          "pred_norm": 3,
+          "ll_per_char": [
+            -1.032259645133183,
+            -0.6119975310105544,
+            -0.6435633994437553,
+            -0.49747794015066965
+          ]
+        },
+        "Q2 AWQ INT3": {
+          "pred_norm": 2,
+          "ll_per_char": [
+            -0.9150795114451441,
+            -0.5109502718998835,
+            -0.38048236434524124,
+            -0.4540716807047526
+          ]
+        },
+        "Mixed (INT3 budget)": {
+          "pred_norm": 2,
+          "ll_per_char": [
+            -0.9378643035888672,
+            -0.5866205508892353,
+            -0.5241492503398174,
+            -0.5424170721144903
+          ]
+        }
+      }
+    },
+    {
+      "order": 10,
+      "gold": 1,
+      "configs": {
+        "FP16": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.5830459135124483,
+            -0.4735591105925731,
+            -0.7036993924309226,
+            -0.6087022374887936
+          ]
+        },
+        "P1 Magnitude 50%": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -1.0705978209713856,
+            -1.002475836338141,
+            -1.4450265099020565,
+            -1.0439994686939678
+          ]
+        },
+        "P2 Wanda 50%": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.5741696644978351,
+            -0.5073230939033704,
+            -0.8169565761790556,
+            -0.585937249855917
+          ]
+        },
+        "P3 Nonuniform 50%": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.5921314193541745,
+            -0.5271109556540464,
+            -0.8701383927289177,
+            -0.5967788696289062
+          ]
+        },
+        "Wanda 2:4": {
+          "pred_norm": 3,
+          "ll_per_char": [
+            -0.7800221270825489,
+            -0.7443958184657953,
+            -1.1608893450568705,
+            -0.7398200738625448
+          ]
+        },
+        "Q1 RTN INT3": {
+          "pred_norm": 0,
+          "ll_per_char": [
+            -0.6571461321359657,
+            -0.6575521322397085,
+            -0.9418873506433824,
+            -0.7266678106589396
+          ]
+        },
+        "Q2 AWQ INT3": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.6170188260365681,
+            -0.5622728787935697,
+            -0.8216327218448415,
+            -0.634108621566022
+          ]
+        },
+        "Mixed (INT3 budget)": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.6902038849979998,
+            -0.6224095271183894,
+            -0.8815672818352195,
+            -0.7003834208504098
+          ]
+        }
+      }
+    },
+    {
+      "order": 16,
+      "gold": 0,
+      "configs": {
+        "FP16": {
+          "pred_norm": 0,
+          "ll_per_char": [
+            -0.31984750848067434,
+            -0.35329501693313187,
+            -0.45035985998205236,
+            -0.609922322359952
+          ]
+        },
+        "P1 Magnitude 50%": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.8407601808246813,
+            -0.5135468147896431,
+            -0.934008417902766,
+            -1.0621303211558948
+          ]
+        },
+        "P2 Wanda 50%": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.4131039820219341,
+            -0.26748971681337097,
+            -0.5055862632957665,
+            -0.6961202621459961
+          ]
+        },
+        "P3 Nonuniform 50%": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.43227326242547287,
+            -0.2786945136817726,
+            -0.5225064045674092,
+            -0.6818435408852317
+          ]
+        },
+        "Wanda 2:4": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.4949778506630345,
+            -0.27822692974193675,
+            -0.6561071550523913,
+            -0.692951115694913
+          ]
+        },
+        "Q1 RTN INT3": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.40310242301539373,
+            -0.3586581462138408,
+            -0.569907420390361,
+            -0.5915365219116211
+          ]
+        },
+        "Q2 AWQ INT3": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.4351369958174856,
+            -0.37689301774308487,
+            -0.560532131710568,
+            -0.7260378924283114
+          ]
+        },
+        "Mixed (INT3 budget)": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.4859941884091026,
+            -0.2558207898526578,
+            -0.5560648119127428,
+            -0.7623344768177379
+          ]
+        }
+      }
+    },
+    {
+      "order": 18,
+      "gold": 0,
+      "configs": {
+        "FP16": {
+          "pred_norm": 0,
+          "ll_per_char": [
+            -0.47919647510235125,
+            -0.5326232098518534,
+            -0.6792862720978565,
+            -0.5950934703533466
+          ]
+        },
+        "P1 Magnitude 50%": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.8886110599224384,
+            -0.7982370092513713,
+            -0.8138936849740835,
+            -0.8783500377948468
+          ]
+        },
+        "P2 Wanda 50%": {
+          "pred_norm": 0,
+          "ll_per_char": [
+            -0.5345520973205566,
+            -0.5400604085719332,
+            -0.6838832757411859,
+            -0.5861371113703802
+          ]
+        },
+        "P3 Nonuniform 50%": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.5584464439978967,
+            -0.5181616519359832,
+            -0.6489052894787911,
+            -0.576567319723276
+          ]
+        },
+        "Wanda 2:4": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.8441312496478741,
+            -0.7027122822213681,
+            -0.8066942263872195,
+            -0.7889244373028095
+          ]
+        },
+        "Q1 RTN INT3": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.7414781130277194,
+            -0.6395493365348653,
+            -0.7732269580547626,
+            -0.7596702575683594
+          ]
+        },
+        "Q2 AWQ INT3": {
+          "pred_norm": 0,
+          "ll_per_char": [
+            -0.5714891507075384,
+            -0.6571769714355469,
+            -0.7454077891814404,
+            -0.6468693659855769
+          ]
+        },
+        "Mixed (INT3 budget)": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.715283467219426,
+            -0.6371214034709525,
+            -0.720105244563176,
+            -0.6740734393780048
+          ]
+        }
+      }
+    },
+    {
+      "order": 12,
+      "gold": 0,
+      "configs": {
+        "FP16": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.7652819865458721,
+            -0.546881357828776,
+            -0.8917644412018532,
+            -0.8775382738434867
+          ]
+        },
+        "P1 Magnitude 50%": {
+          "pred_norm": 0,
+          "ll_per_char": [
+            -0.794608348124736,
+            -0.8966947702261118,
+            -1.056660674339117,
+            -1.144188184416696
+          ]
+        },
+        "P2 Wanda 50%": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.7257891474543391,
+            -0.7074012756347656,
+            -0.9853089798328488,
+            -0.95005001110977
+          ]
+        },
+        "P3 Nonuniform 50%": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.7044212238208668,
+            -0.6977698497283154,
+            -0.9830167016317678,
+            -0.9132074934712956
+          ]
+        },
+        "Wanda 2:4": {
+          "pred_norm": 0,
+          "ll_per_char": [
+            -0.8051832044446791,
+            -0.8183265588222406,
+            -1.0253681803858556,
+            -1.0636737266283356
+          ]
+        },
+        "Q1 RTN INT3": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.8804530581912479,
+            -0.6557435744848007,
+            -0.8624333226403524,
+            -1.0184050999330672
+          ]
+        },
+        "Q2 AWQ INT3": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.726582501385663,
+            -0.5891322600535858,
+            -0.869465850120367,
+            -0.893227652217565
+          ]
+        },
+        "Mixed (INT3 budget)": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.9032327806627428,
+            -0.6299584706624349,
+            -0.9387054443359375,
+            -1.028971554188246
+          ]
+        }
+      }
+    },
+    {
+      "order": 15,
+      "gold": 1,
+      "configs": {
+        "FP16": {
+          "pred_norm": 0,
+          "ll_per_char": [
+            -0.46292933295754823,
+            -0.5097623971792368,
+            -0.5384460994175502,
+            -1.2313331804777448
+          ]
+        },
+        "P1 Magnitude 50%": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -1.0356380238252527,
+            -0.9616030179537259,
+            -1.070785631452288,
+            -1.371763128983347
+          ]
+        },
+        "P2 Wanda 50%": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.6435185039744657,
+            -0.5565938705053085,
+            -0.6199184962681361,
+            -0.8300054449784128
+          ]
+        },
+        "P3 Nonuniform 50%": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.5921812618480009,
+            -0.576805408184345,
+            -0.6051581246512276,
+            -0.8693119852166427
+          ]
+        },
+        "Wanda 2:4": {
+          "pred_norm": 2,
+          "ll_per_char": [
+            -0.8414637621711282,
+            -0.8285069587903146,
+            -0.7660610743931362,
+            -1.0805573714406866
+          ]
+        },
+        "Q1 RTN INT3": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.7014016544117647,
+            -0.7000935383332081,
+            -0.8041204724993024,
+            -0.839249661094264
+          ]
+        },
+        "Q2 AWQ INT3": {
+          "pred_norm": 1,
+          "ll_per_char": [
+            -0.6590593001421761,
+            -0.6512569525302985,
+            -0.6763792855398996,
+            -0.9966062244616056
+          ]
+        },
+        "Mixed (INT3 budget)": {
+          "pred_norm": 0,
+          "ll_per_char": [
+            -0.6404568728278665,
+            -0.6510179959810697,
+            -0.7066332135881697,
+            -1.0297140824167352
+          ]
+        }
+      }
+    }
+  ],
+  "continuations": {
+    "FP16": [
+      {
+        "prompt": "The capital of France is",
+        "continuation": " Paris. The capital of France is also the capital of the European Union. The capital of France is also the capital of the European Union. The capital of France"
+      },
+      {
+        "prompt": "In 1905, Albert Einstein published",
+        "continuation": " his theory of special relativity, which revolutionized our understanding of space and time. The theory introduced the concept of spacetime, where space and time are intertwined"
+      },
+      {
+        "prompt": "def fibonacci(n):\n    ",
+        "continuation": " if n == 0:\n         return 0\n     elif n == 1:\n         return 1\n     else:\n         return fibonacci(n-1"
+      },
+      {
+        "prompt": "The three primary colors are",
+        "continuation": " red, green, and blue. These three colors can be mixed in different proportions to create any color. For example, red and green mixed together create yellow."
+      }
+    ],
+    "P1 Magnitude 50%": [
+      {
+        "prompt": "The capital of France is",
+        "continuation": " a little more than a year in the making of a new one-armed political one-man-act. The new one-man-act will be a little more"
+      },
+      {
+        "prompt": "In 1905, Albert Einstein published",
+        "continuation": " his theory of the special theory of relativity in the first part of the first two articles of the theory of the special theory of relativity in the first part"
+      },
+      {
+        "prompt": "def fibonacci(n):\n    ",
+        "continuation": " if n == a or b or c or d or e or f or g or h or i or j or k or l or m or n or o"
+      },
+      {
+        "prompt": "The three primary colors are",
+        "continuation": " in the same primary color wheel as the three primary colors of the primary color wheel are in the same primary color wheel as the three primary colors of the primary color"
+      }
+    ],
+    "P2 Wanda 50%": [
+      {
+        "prompt": "The capital of France is",
+        "continuation": " Paris. The capital of Germany is Berlin. The capital of Italy is Rome. The capital of Spain is Madrid. The capital of Portugal is Lisbon. The capital"
+      },
+      {
+        "prompt": "In 1905, Albert Einstein published",
+        "continuation": " his theory of relativity. He was a physicist who had been studying the laws of light and matter. He was also a mathematician who had been studying the"
+      },
+      {
+        "prompt": "def fibonacci(n):\n    ",
+        "continuation": " if n == 0 or n == 1:\n         return 0\n     else:\n         return fibonacci(n-1) + fibonacci(n-2)\n\n"
+      },
+      {
+        "prompt": "The three primary colors are",
+        "continuation": " red, yellow, and blue. These colors are the primary colors because they are the colors that can be mixed to make other colors. Red, yellow, and"
+      }
+    ],
+    "P3 Nonuniform 50%": [
+      {
+        "prompt": "The capital of France is",
+        "continuation": " Paris. The capital of Germany is Berlin. The capital of Italy is Rome. The capital of Spain is Madrid. The capital of Portugal is Lisbon. The capital"
+      },
+      {
+        "prompt": "In 1905, Albert Einstein published",
+        "continuation": " his theory of relativity. He was a physicist who had been working on the theory of relativity for years. He was a German-born physicist who had been"
+      },
+      {
+        "prompt": "def fibonacci(n):\n    ",
+        "continuation": " if n == 0 or n == 1:\n         return 0\n     else:\n         return fibonacci(n - 1) + fibonacci(n - "
+      },
+      {
+        "prompt": "The three primary colors are",
+        "continuation": " red, blue, and yellow. The primary colors are the colors that are used to create the primary colors of the other colors. The primary colors are red,"
+      }
+    ],
+    "Wanda 2:4": [
+      {
+        "prompt": "The capital of France is",
+        "continuation": " located in the city of Paris. The capital of France is located in the city of Paris. The capital of France is located in the city of Paris. The"
+      },
+      {
+        "prompt": "In 1905, Albert Einstein published",
+        "continuation": " his first book on the theory of relativity. He wrote his first book on the theory of relativity. He wrote his first book on the theory of rel"
+      },
+      {
+        "prompt": "def fibonacci(n):\n    ",
+        "continuation": " if n == 1:\n        return 1\n    else:\n        return fibonacci(n - 1)\nfibonacci(n)<|endoftext|>"
+      },
+      {
+        "prompt": "The three primary colors are",
+        "continuation": " the colors of the three primary colors. The primary colors are the colors of the three primary colors. The primary colors are the colors of the three primary colors."
+      }
+    ],
+    "Q1 RTN INT3": [
+      {
+        "prompt": "The capital of France is",
+        "continuation": " 148.5. The average of the 30000000000000000000"
+      },
+      {
+        "prompt": "In 1905, Albert Einstein published",
+        "continuation": " his theory of relativity. In 1915, he was offered a professorship at the newly formed Prussian Ministry of the Central Exchequer"
+      },
+      {
+        "prompt": "def fibonacci(n):\n    ",
+        "continuation": " if n <= 1:\n         return 1\n         if n == 2:\n             return 1\n             if n == 3:\n                 return"
+      },
+      {
+        "prompt": "The three primary colors are",
+        "continuation": " red, blue, and yellow. The rest of the colors are the secondary colors. The secondary colors are the same as the first three. The fourth color is"
+      }
+    ],
+    "Q2 AWQ INT3": [
+      {
+        "prompt": "The capital of France is",
+        "continuation": " Paris, which is also the capital of which country?\nA. France\nB. United Kingdom\nC. United States\nD. Germany\nAnswer:\n\nA"
+      },
+      {
+        "prompt": "In 1905, Albert Einstein published",
+        "continuation": " his general theory of relativity, which revolutionized the science of physics. In 1915, the great physicist and astronomer Albert Einstein published his"
+      },
+      {
+        "prompt": "def fibonacci(n):\n    ",
+        "continuation": " a = 0\n     b = 1\n     for i in range(0,n):\n         print(a)\n         c = a+b\n         a"
+      },
+      {
+        "prompt": "The three primary colors are",
+        "continuation": " red, green, and blue. The primary colors are the colors that can be mixed to produce all other colors. The primary colors are the colors that can be"
+      }
+    ],
+    "Mixed (INT3 budget)": [
+      {
+        "prompt": "The capital of France is",
+        "continuation": " Paris, located in the north-central region of the country. The country is divided into 10 regions, each with its own capital city. The regions are"
+      },
+      {
+        "prompt": "In 1905, Albert Einstein published",
+        "continuation": " his theory of special relativity. The theory states that the speed of light is constant for all observers. The theory states that the speed of light is constant for"
+      },
+      {
+        "prompt": "def fibonacci(n):\n    ",
+        "continuation": " if n == 1:\n         return 1\n     elif n == 2:\n         return 1\n     else:\n         return fibonacci(n-1"
+      },
+      {
+        "prompt": "The three primary colors are",
+        "continuation": " red, green, and blue. The primary colors are red, green, and blue. The complementary colors are red, green, and blue. The primary colors"
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+impl,dtype,ok_L,failures,message
+dense,float32,256-8192,-,
+tiled,float32,256-8192,-,
+sdpa_default,float32,256-8192,-,
+sdpa_efficient,float32,256-8192,-,
+sdpa_math,float32,256-8192,-,
+sdpa_flash,float32,none,unsupported@1024; unsupported@2048; unsupported@256,No available kernel. Aborting execution.
+sdpa_cudnn,float32,none,unsupported@1024; unsupported@2048; unsupported@256,No available kernel. Aborting execution.
+dense,float16,256-8192,-,
+tiled,float16,256-8192,-,
+sdpa_default,float16,256-8192,-,
+sdpa_efficient,float16,256-8192,-,
+sdpa_math,float16,256-8192,-,
+sdpa_flash,float16,none,unsupported@1024; unsupported@2048; unsupported@256,No available kernel. Aborting execution.
+sdpa_cudnn,float16,none,unsupported@1024; unsupported@2048; unsupported@256,No available kernel. Aborting execution.
