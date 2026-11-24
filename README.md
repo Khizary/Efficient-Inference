@@ -55,7 +55,7 @@ python -m task3_specdec.bench spec --draft original                # and each me
 python -m task3_specdec.bench quality --model target               # and original + merged runs
 python -m task3_specdec.bench unmerged --run off_s6304
 # report tables / figures (CPU)
-python -m analysis.task1 && python -m analysis.task2 && python -m analysis.task3
+python -m analysis.task1 && python -m analysis.task2 && python -m analysis.task3 && python -m analysis.report_tables
 ```
 
 ## Results layout
